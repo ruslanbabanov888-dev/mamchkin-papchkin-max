@@ -2,7 +2,7 @@
   'use strict';
   const API='https://hfjfjmkvqdqmdkcdeoxj.supabase.co/functions/v1/telegram-bot';
   const native=()=>Boolean(window.Capacitor?.isNativePlatform?.());
-  const telegram=()=>window.Telegram?.WebApp;
+  const telegram=()=>window.WebApp?null:window.Telegram?.WebApp;
   const language=()=>window.MPI18n?.getLanguage?.()==='en'?'en':'ru';
   const words={
     ru:{title:'Premium и аккаунт',subscribe:'Оформить Premium — 199 Stars / 30 дней',cancel:'Отменить автопродление',subscribing:'Открываем оплату…',cancelled:'Автопродление отменено. Доступ сохранится до конца периода.',paymentError:'Не удалось открыть оплату. Попробуйте ещё раз.',notLinked:'Android пока не связан с Telegram-аккаунтом.',how:'Откройте личный чат с @mamchkin_papchkin_bot и отправьте команду /link. Бот пришлёт одноразовый код.',placeholder:'Код из Telegram',connect:'Связать с Telegram',working:'Проверяем Premium…',active:'Premium активен',admin:'Администратор — Premium навсегда',inactive:'Premium не активен',linked:'Устройство связано с Telegram.',expired:'Подписка не активна или срок истёк.',error:'Не удалось проверить Premium. Попробуйте позже.',storage:'Защищённое хранилище Android недоступно.',badCode:'Введите 16 символов кода из бота.',linkedOk:'Android успешно связан с Telegram.',linkError:'Код недействителен или срок его действия истёк.'},
