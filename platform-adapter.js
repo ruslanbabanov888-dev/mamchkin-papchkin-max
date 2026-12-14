@@ -3,9 +3,21 @@
 (function (root) {
   'use strict';
 
-  const maxApp = root.WebApp || null;
-  const telegramApp = maxApp ? null : (root.Telegram && root.Telegram.WebApp) || null;
-  const host = maxApp ? 'max' : telegramApp ? 'telegram' : 'browser';
+  const maxApp = root.WebApp && typeof root.WebApp.initData === 'string' && root.WebApp.initData.length
+    ? root.WebApp
+    : null;
+  const telegramCandidate = !maxApp && root.Telegram && root.Telegram.WebApp
+    ? root.Telegram.WebApp
+    : null;
+  const telegramPlatform = String(telegramCandidate?.platform || '').toLowerCase();
+  const telegramLaunch = String(root.location?.search || '') + '&' + String(root.location?.hash || '');
+  const isTelegram = Boolean(telegramCandidate && (
+    (telegramPlatform && telegramPlatform !== 'unknown') ||
+    /(?:^|[?&#])tgWebApp(?:Platform|Version|Data)=/.test(telegramLaunch)
+  ));
+  const isNative = Boolean(root.Capacitor?.isNativePlatform?.());
+  const host = maxApp ? 'max' : isTelegram ? 'telegram' : isNative ? 'android' : 'browser';
+  const telegramApp = isTelegram ? telegramCandidate : null;
 
   function getLaunchData() {
     if (host === 'max') return String(maxApp.initData || '');
@@ -38,6 +50,10 @@
     if (host === 'telegram' && typeof telegramApp.openLink === 'function') {
       return telegramApp.openLink(target);
     }
+    const browser = root.Capacitor?.Plugins?.Browser;
+    if (host === 'android' && typeof browser?.open === 'function') {
+      return browser.open({ url: target });
+    }
     return root.open(target, '_blank', 'noopener,noreferrer');
   }
 
@@ -45,8 +61,9 @@
     host,
     isMax: host === 'max',
     isTelegram: host === 'telegram',
+    isAndroid: host === 'android',
     isBrowser: host === 'browser',
-    platform: host === 'max' ? String(maxApp.platform || '') : host === 'telegram' ? String(telegramApp.platform || '') : 'browser',
+    platform: host === 'max' ? String(maxApp.platform || '') : host === 'telegram' ? String(telegramApp.platform || '') : host,
     version: host === 'max' ? String(maxApp.version || '') : host === 'telegram' ? String(telegramApp.version || '') : '',
     getLaunchData,
     ready,
