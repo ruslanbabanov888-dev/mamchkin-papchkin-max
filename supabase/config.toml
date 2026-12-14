@@ -1,4 +1,8 @@
-project_id = "hfjfjmkvqdqmdkcdeoxj"
+# MAX edition is intentionally not linked to any Supabase project yet.
+# Replace this placeholder only after a dedicated MAX backend is provisioned.
+project_id = "mamchkin-papchkin-max-not-linked"
 
+# Retained source code for reference only. The MAX repository's legacy Telegram
+# deployment workflow is gated off by default; do not deploy this function.
 [functions.telegram-bot]
 verify_jwt = false
