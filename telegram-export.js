@@ -11,6 +11,7 @@
   };
   const isTelegram=()=>{
     try{
+      if(window.MPPlatform)return Boolean(window.MPPlatform.isTelegram);
       if(window.WebApp)return false;
       const wa=window.Telegram?.WebApp;
       if(!wa||window.Capacitor?.isNativePlatform?.())return false;
