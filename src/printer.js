@@ -35,6 +35,7 @@ function safeName(value, fallback = 'Семейная книга.zip') {
 
 function isTelegramMiniApp() {
   try {
+    if (window.MPPlatform) return Boolean(window.MPPlatform.isTelegram);
     const webApp = window.Telegram?.WebApp;
     if (!webApp) return false;
     const platform = String(webApp.platform || '').toLowerCase();
