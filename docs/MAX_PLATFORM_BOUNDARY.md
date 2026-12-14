@@ -22,13 +22,17 @@ Never modify or deploy from this repository into:
 - `supabase/config.toml` previously pointed to the Telegram Supabase project. It now uses a non-routable placeholder project reference.
 - GitHub Actions previously allowed Telegram bot deployment and Telegram Pages publication. Both are now disabled unless explicit legacy opt-in variables are set.
 
-## Runtime separation target
+## Runtime separation
 
-Introduce a platform boundary before wiring MAX SDK:
+A first MAX-first adapter is now present in `platform-adapter.js`, loaded by `index.html` after the MAX Bridge SDK. It identifies MAX first, recognizes Telegram only when Telegram launch context is present, and distinguishes native Android from a regular browser. The adapter exposes `host`, `isMax`, `isTelegram`, `isAndroid`, `getLaunchData()`, `ready()` and `openExternal(url)`. It deliberately does not validate launch data or expose `initDataUnsafe`.
+
+The MAX Bridge script is loaded from the official MAX CDN. Its documented global is `window.WebApp`; its signed launch string is `window.WebApp.initData`. The app currently exposes this raw string only for a later backend exchange. No identity or entitlement is trusted on the client.
+
+The next runtime boundary target is:
 - `platform/telegram`: legacy Telegram adapter (existing behavior, isolated).
 - `platform/max`: MAX adapter (new, initially no privileged behavior).
 - `platform/browser`: plain browser fallback where appropriate.
-- `platform/index`: detect host and expose a narrow capability interface to the game.
+- `platform/index`: detect host and expose a narrow capability interface to the game. (The initial implementation currently lives in the root `platform-adapter.js`.)
 
 The game should depend on capabilities, not global platform SDK objects. Suggested interface:
 - `host`: `max | telegram | browser | android`
