@@ -1,9 +1,9 @@
 {
-  "name": "mamchkin-papchkin-rustore",
+  "name": "mamchkin-papchkin-max",
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Android wrapper for Мамчкин и Папчкин",
+  "description": "Independent MAX adaptation workspace and Android wrapper for Мамчкин и Папчкин",
   "scripts": {
     "prepare:web": "node scripts/prepare-web.mjs",
     "cap:add:android": "cap add android",
