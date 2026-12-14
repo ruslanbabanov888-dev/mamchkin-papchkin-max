@@ -308,17 +308,15 @@ nav .on{color:#79551f;font-weight:800}
   #v .vip-pass-state{align-items:flex-start}
   #v .vip-pass-actions .b{flex-basis:100%!important}
 }
-</style><script src="https://telegram.org/js/telegram-web-app.js"></script>
+</style><script src="https://st.max.ru/js/max-web-app.js"></script>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script src="platform-adapter.js"></script>
 <script>
 (function () {
-  const webApp = window.Telegram && window.Telegram.WebApp;
-  if (!webApp) return;
   try {
-    webApp.ready();
-    webApp.expand();
-    document.documentElement.classList.add("telegram-mini-app");
+    window.MPPlatform?.ready?.();
   } catch (error) {
-    console.warn("Telegram Mini App initialization skipped", error);
+    console.warn("Platform initialization skipped", error);
   }
 })();
 </script>
