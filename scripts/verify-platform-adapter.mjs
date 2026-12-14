@@ -61,4 +61,25 @@ function load(windowObject) {
   assert.throws(() => api.openExternal('javascript:alert(1)'), /HTTPS/);
 }
 
+
+{
+  const { api } = load({
+    Telegram: { WebApp: { initData: '', platform: 'unknown' } },
+    location: { search: '', hash: '' },
+    open: () => null
+  });
+  assert.equal(api.host, 'browser', 'Telegram SDK presence alone must not identify a Telegram session');
+  assert.equal(api.isTelegram, false);
+}
+
+{
+  const { api } = load({
+    Capacitor: { isNativePlatform: () => true, Plugins: { Browser: { open: () => 'native-open' } } },
+    open: () => { throw new Error('Android should use native Browser plugin'); }
+  });
+  assert.equal(api.host, 'android');
+  assert.equal(api.isAndroid, true);
+  assert.equal(api.openExternal('https://example.com'), 'native-open');
+}
+
 console.log('Platform adapter checks passed.');
