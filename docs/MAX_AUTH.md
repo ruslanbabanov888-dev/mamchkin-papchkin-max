@@ -8,7 +8,7 @@ This repository uses a dedicated Supabase project for MAX. It is not the Telegra
 
 1. Parses the signed MAX `WebAppData` query string and rejects duplicate parameters.
 2. Verifies the `hash` using the MAX-prescribed HMAC-SHA256 derivation with `MAX_BOT_TOKEN`.
-3. Enforces an `auth_date` age of at most 24 hours and a 60-second future clock tolerance.
+3. Enforces an `auth_date` age of at most one hour and a 60-second future clock tolerance (matching MAX's recommended validation interval).
 4. Requires a valid MAX `user.id`.
 5. Issues a stateless HS256 JWT valid for 15 minutes using `MAX_SESSION_SECRET`.
 6. Returns only the short-lived token and a small user profile. It does not write user data, files, photos, notes, or media to the database or Storage.
