@@ -1,4 +1,4 @@
-import { createMaxSessionToken, validateMaxInitData } from "../_shared/max-auth.js";
+import { createMaxSessionToken, validateMaxInitData } from "./max-auth.js";
 
 const jsonHeaders = { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" };
 
