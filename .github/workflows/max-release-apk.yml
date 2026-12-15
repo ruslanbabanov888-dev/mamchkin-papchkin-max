@@ -92,8 +92,10 @@ jobs:
         run: |
           APK="android/app/build/outputs/apk/release/app-release.apk"
           test -s "$APK"
-          apksigner verify --verbose "$APK"
-          apksigner verify --print-certs "$APK" | tee "$RUNNER_TEMP/max-apk-certificate.txt"
+          APKSIGNER="$(find "$ANDROID_HOME/build-tools" -type f -name apksigner | sort -V | tail -n 1)"
+          test -x "$APKSIGNER"
+          "$APKSIGNER" verify --verbose "$APK"
+          "$APKSIGNER" verify --print-certs "$APK" | tee "$RUNNER_TEMP/max-apk-certificate.txt"
           grep -qi "D9:B0:C7:96:3F:84:65:AD:EA:F3:F9:41:42:B5:D2:08:46:10:24:51:9E:59:1A:37:C0:07:71:3D:B5:CB:4A:7C" "$RUNNER_TEMP/max-apk-certificate.txt"
 
       - name: Upload signed MAX release APK
