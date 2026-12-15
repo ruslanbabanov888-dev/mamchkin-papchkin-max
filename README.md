@@ -17,8 +17,8 @@
 
 - Игровое ядро, карточки, оформление и локальное хранение унаследованы из исходной игры.
 - MAX Bridge (`https://st.max.ru/js/max-web-app.js`) и MAX-first platform adapter подключены.
-- Серверная проверка `window.WebApp.initData` реализована в Supabase Edge Function `max-auth`; перед открытием для пользователей необходимо развернуть функцию и настроить `MAX_APP_ORIGIN`.
-- Публикация MAX Mini App выполняется отдельным ручным workflow `.github/workflows/deploy-max-miniapp.yml`.
+- Клиент отправляет исходную `window.WebApp.initData` в Supabase Edge Function `max-auth`; интерфейс MAX Mini App открывается только после успешной серверной проверки. Перед тестом необходимо развернуть функцию и настроить `MAX_APP_ORIGIN`.
+- Публикация MAX Mini App выполняется отдельным workflow `.github/workflows/deploy-max-miniapp.yml` после изменений в `main`; ручной запуск также доступен.
 - Сначала проверяем приложение по HTTPS и внутри MAX на реальном устройстве. Только после успешной проверки указываем URL в настройках игрового MAX-бота.
 
 ## Платформенное разделение
