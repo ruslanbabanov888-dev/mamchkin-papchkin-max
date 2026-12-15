@@ -69,3 +69,15 @@ npm run prepare:web
 2. Перевести платформенные действия приложения на единый adapter и убрать Telegram-зависимые сценарии из MAX-сборки.
 3. Подключить MAX-специфичные действия и проверить основную игру внутри MAX на Android и iOS.
 4. Только затем проектировать Premium, платежи и передачу/экспорт файлов.
+
+
+## Android app identity
+
+The MAX Android build has its own install identity and launcher branding so it can be installed alongside the Telegram app:
+
+- Display name: `Мамчкин & Папчкин MAX`
+- Release application ID: `ru.mamchkinpapchkin.max`
+- Debug application ID: `ru.mamchkinpapchkin.max.test` (the `.test` suffix is applied by the debug build workflow)
+- Launcher icon: a MAX-specific crowned lion cub in a royal-blue and gold palette.
+
+The Telegram Android application ID and its repository are not changed by this MAX-only configuration.
