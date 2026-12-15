@@ -1,19 +1,7 @@
-name: Android debug APK
+name: Android debug APK (manual only — not part of MAX Mini App launch)
 
 on:
   workflow_dispatch:
-  push:
-    branches:
-      - main
-      - fix/family-book-audio-download
-      - rustore/capacitor-android-setup
-      - rustore/app-icon
-      - rustore/fix-launcher-icon
-      - rustore/fix-round-launcher-icon
-      - rustore/rose-gold-icon-fix
-      - rustore/selected-cinematic-music
-      - rustore/native-family-notes
-      - feature/interactive-memory-books
 
 permissions:
   contents: read
