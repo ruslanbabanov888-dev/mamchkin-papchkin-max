@@ -36,9 +36,9 @@ supabase functions deploy max-auth --no-verify-jwt
 
 Do not deploy `telegram-bot` from this repository. Do not link this repository to project `hfjfjmkvqdqmdkcdeoxj`.
 
-## Client integration (later)
+## Client integration
 
-The MAX client should POST `window.WebApp.initData` to the endpoint and keep the returned token in memory only. Send it as `Authorization: Bearer <token>` to future MAX-only endpoints. Do not persist the raw launch data or token in localStorage. Re-authenticate by requesting a fresh MAX launch when the short session expires.
+`max-auth-client.js` runs only when the platform adapter identifies a genuine MAX launch. It POSTs the original `window.WebApp.initData` to this endpoint, keeps the returned short-lived token in memory only, and blocks the Mini App interface until verification succeeds. On failure it shows a retry screen. It does not persist raw launch data or the token in localStorage. Future MAX-only backend calls should obtain the token through `window.MPMaxSession.getToken()` and send it as `Authorization: Bearer <token>`. Re-authenticate with a fresh MAX launch when the short session expires.
 
 ## Security notes
 
