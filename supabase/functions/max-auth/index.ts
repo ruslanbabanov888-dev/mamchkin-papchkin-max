@@ -5,21 +5,22 @@ const jsonHeaders = { "Content-Type": "application/json; charset=utf-8", "Cache-
 function response(body: Record<string, unknown>, status: number, origin: string | null, allowedOrigin: string) {
   const headers = new Headers(jsonHeaders);
   headers.set("Vary", "Origin");
-  if (allowedOrigin === "*") {
-    headers.set("Access-Control-Allow-Origin", "*");
-  } else if (origin && origin === allowedOrigin) {
+  if (origin && origin === allowedOrigin) {
     headers.set("Access-Control-Allow-Origin", allowedOrigin);
   }
   headers.set("Access-Control-Allow-Methods", "POST, OPTIONS");
   headers.set("Access-Control-Allow-Headers", "Content-Type");
-  return new Response(JSON.stringify(body), { status, headers });
+  return new Response(status === 204 ? null : JSON.stringify(body), { status, headers });
 }
 
 Deno.serve(async (request: Request) => {
   const origin = request.headers.get("origin");
-  const allowedOrigin = Deno.env.get("MAX_APP_ORIGIN") || "*";
+  const allowedOrigin = Deno.env.get("MAX_APP_ORIGIN") || "";
+  if (!allowedOrigin || !allowedOrigin.startsWith("https://") || new URL(allowedOrigin).origin !== allowedOrigin) {
+    return response({ ok: false, error: "MAX app origin is not configured" }, 503, origin, "");
+  }
 
-  if (allowedOrigin !== "*" && origin && origin !== allowedOrigin) {
+  if (origin && origin !== allowedOrigin) {
     return response({ ok: false, error: "Origin is not allowed" }, 403, origin, allowedOrigin);
   }
   if (request.method === "OPTIONS") return response({ ok: true }, 204, origin, allowedOrigin);
