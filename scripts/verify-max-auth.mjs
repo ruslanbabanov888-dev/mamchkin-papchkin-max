@@ -42,7 +42,7 @@ async function signedInitData(overrides = {}) {
   await assert.rejects(() => validateMaxInitData(initData + "&auth_date=1800000000", botToken, { now }), /Duplicate/);
 }
 {
-  const initData = await signedInitData({ auth_date: String(Math.floor(now / 1000) - 86_401) });
+  const initData = await signedInitData({ auth_date: String(Math.floor(now / 1000) - 3_601) });
   await assert.rejects(() => validateMaxInitData(initData, botToken, { now }), /expired/);
 }
 {
