@@ -65,7 +65,7 @@ export async function validateMaxInitData(initData, botToken, options = {}) {
   }
   const authDate = Number(authDates[0]);
   const nowSeconds = Math.floor((options.now ?? Date.now()) / 1000);
-  const maxAgeSeconds = options.maxAgeSeconds ?? 86_400;
+  const maxAgeSeconds = options.maxAgeSeconds ?? 3_600;
   const futureSkewSeconds = options.futureSkewSeconds ?? 60;
   if (!Number.isSafeInteger(authDate) || nowSeconds - authDate > maxAgeSeconds || authDate - nowSeconds > futureSkewSeconds) {
     throw new Error("Launch data has expired or is not yet valid");
