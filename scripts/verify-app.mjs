@@ -31,7 +31,7 @@ assert.ok(prepare.includes("'vip-passes.js'"), 'Android WebView preparation must
 const releaseWorkflow = await read('../.github/workflows/android-release-rustore.yml');
 const verifyWorkflow = await read('../.github/workflows/verify.yml');
 assert.ok(releaseWorkflow.includes('add-android-document-saver.mjs'), 'Android release must install the system document picker bridge');
-assert.ok(verifyWorkflow.includes('configure-debug-app-id.mjs'), 'Debug test APK must use a separate package ID to avoid replacing user release data');
+assert.ok(!verifyWorkflow.includes('assembleDebug') && !verifyWorkflow.includes('upload-artifact'), 'MAX first launch verification must not build or publish an Android APK');
 assert.ok(html.includes("const MP_MEDIA_DB='mp2-family-media-v1'"), 'Local family media database is missing');
 assert.ok(html.includes("indexedDB.open(MP_MEDIA_DB,1)"), 'Family media must use persistent IndexedDB storage');
 assert.ok(html.includes('async function mpMediaSaveBlob'), 'Media attachment persistence is missing');
