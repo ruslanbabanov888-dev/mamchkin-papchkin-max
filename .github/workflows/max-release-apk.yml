@@ -1,0 +1,117 @@
+name: MAX signed release APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - max/release-signing
+
+permissions:
+  contents: read
+
+concurrency:
+  group: max-signed-release
+  cancel-in-progress: false
+
+jobs:
+  build-release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Check required MAX signing secrets
+        env:
+          KEYSTORE_B64: ${{ secrets.MAX_RELEASE_KEYSTORE_BASE64 }}
+          STORE_PASSWORD: ${{ secrets.MAX_RELEASE_STORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.MAX_RELEASE_KEY_ALIAS }}
+        run: |
+          test -n "$KEYSTORE_B64" || { echo "Missing MAX_RELEASE_KEYSTORE_BASE64"; exit 1; }
+          test -n "$STORE_PASSWORD" || { echo "Missing MAX_RELEASE_STORE_PASSWORD"; exit 1; }
+          test -n "$KEY_ALIAS" || { echo "Missing MAX_RELEASE_KEY_ALIAS"; exit 1; }
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Verify preinstalled Android SDK
+        run: |
+          test -n "$ANDROID_HOME"
+          test -d "$ANDROID_HOME/platform-tools"
+          test -d "$ANDROID_HOME/build-tools"
+      - name: Install dependencies
+        run: npm install
+
+      - name: Verify app source
+        run: npm run verify
+
+      - name: Build printer and document bridge
+        run: npm run build:printer
+
+      - name: Prepare WebView assets
+        run: npm run prepare:web
+
+      - name: Build native notes adapter
+        run: npm run build:notes-storage
+
+      - name: Generate Android project when missing
+        run: |
+          if [ ! -d android ]; then
+            npx cap add android
+          fi
+
+      - name: Configure Android permissions and native plugins
+        run: |
+          node scripts/add-android-audio-permissions.mjs
+          node scripts/add-android-document-saver.mjs
+          node scripts/install-android-icon.mjs
+
+      - name: Sync Capacitor
+        run: npx cap sync android
+
+      - name: Restore MAX release signing key
+        env:
+          KEYSTORE_B64: ${{ secrets.MAX_RELEASE_KEYSTORE_BASE64 }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/max-signing"
+          printf '%s' "$KEYSTORE_B64" | base64 --decode > "$RUNNER_TEMP/max-signing/max-release.p12"
+          chmod 600 "$RUNNER_TEMP/max-signing/max-release.p12"
+          test -s "$RUNNER_TEMP/max-signing/max-release.p12"
+
+      - name: Assemble signed MAX release APK
+        working-directory: android
+        env:
+          MAX_RELEASE_KEYSTORE_PATH: ${{ runner.temp }}/max-signing/max-release.p12
+          MAX_RELEASE_STORE_PASSWORD: ${{ secrets.MAX_RELEASE_STORE_PASSWORD }}
+          MAX_RELEASE_KEY_ALIAS: ${{ secrets.MAX_RELEASE_KEY_ALIAS }}
+        run: ./gradlew --no-daemon assembleRelease
+
+      - name: Verify APK signature and certificate fingerprint
+        run: |
+          APK="android/app/build/outputs/apk/release/app-release.apk"
+          test -s "$APK"
+          APKSIGNER="$(find "$ANDROID_HOME/build-tools" -type f -name apksigner | sort -V | tail -n 1)"
+          test -x "$APKSIGNER"
+          "$APKSIGNER" verify --verbose "$APK"
+          "$APKSIGNER" verify --print-certs "$APK" | tee "$RUNNER_TEMP/max-apk-certificate.txt"
+          EXPECTED_SHA256="d9b0c7963f8465adeaf3f94142b5d208461024519e591a37c007713db5cb4a7c"
+          ACTUAL_SHA256="$(awk '/certificate SHA-256 digest:/ { print tolower($NF); exit }' "$RUNNER_TEMP/max-apk-certificate.txt")"
+          test "$ACTUAL_SHA256" = "$EXPECTED_SHA256" || {
+            echo "MAX APK certificate fingerprint mismatch."
+            exit 1
+          }
+
+      - name: Upload signed MAX release APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: mamchkin-papchkin-max-release-apk
+          path: android/app/build/outputs/apk/release/app-release.apk
+          if-no-files-found: error
+          retention-days: 30
