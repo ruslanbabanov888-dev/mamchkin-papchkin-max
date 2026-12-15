@@ -1,0 +1,49 @@
+# MAX launch-data authentication
+
+This repository uses a dedicated Supabase project for MAX. It is not the Telegram Supabase project.
+
+## What the endpoint does
+
+`POST /functions/v1/max-auth` accepts JSON `{ "initData": window.WebApp.initData }`.
+
+1. Parses the signed MAX `WebAppData` query string and rejects duplicate parameters.
+2. Verifies the `hash` using the MAX-prescribed HMAC-SHA256 derivation with `MAX_BOT_TOKEN`.
+3. Enforces an `auth_date` age of at most 24 hours and a 60-second future clock tolerance.
+4. Requires a valid MAX `user.id`.
+5. Issues a stateless HS256 JWT valid for 15 minutes using `MAX_SESSION_SECRET`.
+6. Returns only the short-lived token and a small user profile. It does not write user data, files, photos, notes, or media to the database or Storage.
+
+Downstream MAX Edge Functions must verify the returned session JWT with `verifyMaxSessionToken` before trusting the `sub` claim. Never trust a client-supplied user ID.
+
+## Required function secrets
+
+Set these in the dedicated Supabase MAX project (Project Settings → Edge Functions → Secrets, or the current Supabase secrets UI):
+
+- `MAX_BOT_TOKEN`: token of the separate MAX game bot #2. Never put this in GitHub, client code, or chat.
+- `MAX_SESSION_SECRET`: a random secret with at least 32 characters. Generate it in a password manager or a secure local generator.
+- `MAX_APP_ORIGIN`: exact HTTPS origin hosting the MAX Mini App, e.g. `https://your-domain.example` (origin only, no path). Keep the MAX Mini App URL unset until the app is actually ready.
+
+The endpoint refuses to run until `MAX_APP_ORIGIN` is configured as an exact HTTPS origin. It rejects browser requests from any other origin.
+
+## Deploy only after prerequisites
+
+From the repository root, after linking the CLI to the dedicated project only:
+
+```bash
+supabase link --project-ref xutlsvcwhonwmuchrmir
+supabase functions deploy max-auth --no-verify-jwt
+```
+
+Do not deploy `telegram-bot` from this repository. Do not link this repository to project `hfjfjmkvqdqmdkcdeoxj`.
+
+## Client integration (later)
+
+The MAX client should POST `window.WebApp.initData` to the endpoint and keep the returned token in memory only. Send it as `Authorization: Bearer <token>` to future MAX-only endpoints. Do not persist the raw launch data or token in localStorage. Re-authenticate by requesting a fresh MAX launch when the short session expires.
+
+## Security notes
+
+- The raw launch data is never logged.
+- Validation uses the MAX documentation algorithm, not Telegram's WebApp validation algorithm.
+- No Supabase Auth user is created and no personal data is persisted.
+- The 15-minute JWT is a stateless bearer credential. Revocation before expiry is not available until a server-side session registry is intentionally designed.
+- CORS is not an authentication mechanism; signature validation and short-lived session verification are mandatory.
