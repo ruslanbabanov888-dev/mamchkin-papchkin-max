@@ -35,6 +35,7 @@ const files = [
   'icon-192.png',
   'icon-512.png',
   'icon-maskable-512.png',
+  'about.html',
   'privacy.html',
   'android.html',
   'agreement.html',
