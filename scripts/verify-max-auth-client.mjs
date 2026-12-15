@@ -22,7 +22,7 @@ const source = await readFile(new URL('../max-auth-client.js', import.meta.url),
   let request;
   const classes = new Set();
   const document = {
-    readyState: 'complete',
+    readyState: 'loading',
     documentElement: { classList: { add: value => classes.add(value), remove: value => classes.delete(value) } },
     body: { appendChild() {} },
     getElementById() { return null; },
