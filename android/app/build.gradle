@@ -4,7 +4,7 @@ android {
     namespace = "ru.mamchkinpapchkin.app"
     compileSdk = rootProject.ext.compileSdkVersion
     defaultConfig {
-        applicationId "ru.mamchkinpapchkin.app"
+        applicationId "ru.mamchkinpapchkin.max"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode 1

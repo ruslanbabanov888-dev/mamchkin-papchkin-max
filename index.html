@@ -308,17 +308,16 @@ nav .on{color:#79551f;font-weight:800}
   #v .vip-pass-state{align-items:flex-start}
   #v .vip-pass-actions .b{flex-basis:100%!important}
 }
-</style><script src="https://telegram.org/js/telegram-web-app.js"></script>
+</style><style>.max-auth-pending body{visibility:hidden!important}</style><script src="https://st.max.ru/js/max-web-app.js"></script>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script src="platform-adapter.js"></script>
+<script src="max-auth-client.js"></script>
 <script>
 (function () {
-  const webApp = window.Telegram && window.Telegram.WebApp;
-  if (!webApp) return;
   try {
-    webApp.ready();
-    webApp.expand();
-    document.documentElement.classList.add("telegram-mini-app");
+    window.MPPlatform?.ready?.();
   } catch (error) {
-    console.warn("Telegram Mini App initialization skipped", error);
+    console.warn("Platform initialization skipped", error);
   }
 })();
 </script>
@@ -1334,7 +1333,7 @@ mpMediaRefresh();
       veil.addEventListener('click',event=>{if(event.target===veil){veil.remove();resolve(null)}});veil.appendChild(card);document.body.appendChild(veil);
      });
      if(!choice)return;
-     if(choice==='android'){window.Telegram.WebApp.openLink('https://ruslanbabanov888-dev.github.io/mamchkin-papchkin2-/android.html');return;}
+     if(choice==='android'){window.MPPlatform?.openExternal?.('https://ruslanbabanov888-dev.github.io/mamchkin-papchkin2-/android.html');return;}
      toast(t('Готовим книгу для открытия в Safari…','Preparing the book for Safari…'));
      if(!window.MPBookExport?.createStandaloneHtml)throw new Error(t('Модуль подготовки книги не загружен. Обновите приложение.','The book export module did not load. Update the app.'));
      if(!window.MPTelegramFileDelivery?.sendBookToSafari)throw new Error(t('Передача книги в браузер пока недоступна. Обновите приложение.','Browser book transfer is unavailable. Update the app.'));
@@ -1343,8 +1342,8 @@ mpMediaRefresh();
      if(result?.cancelled)return;
      if(result?.method!=='telegram-browser-link'||!result.downloadUrl)throw new Error(t('Не удалось подготовить ссылку для браузера.','Could not prepare the browser download link.'));
      try{
-      if(typeof window.Telegram.WebApp.openLink==='function')window.Telegram.WebApp.openLink(result.downloadUrl);
-      else throw new Error('Telegram openLink is unavailable');
+      if(window.MPPlatform?.isTelegram)window.MPPlatform.openExternal(result.downloadUrl);
+      else throw new Error('Telegram platform adapter is unavailable');
       toast(t('Ссылка открыта во внешнем браузере. Скачивание начнётся там.','The link was opened in your external browser. The download will start there.'));
      }catch(openError){
       mpDownloadHelp({title:t('Книга готова для Safari','Your book is ready for Safari'),message:t('Нажмите ссылку, чтобы скачать HTML-книгу. Ссылка действует 10 минут.','Tap the link to download your HTML book. The link expires in 10 minutes.'),url:result.downloadUrl,name:safeName,diagnostics:'Temporary Telegram file link · expires in 10 minutes',telegramMiniApp:true});

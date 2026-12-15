@@ -4,6 +4,14 @@ import { runInNewContext } from 'node:vm';
 import { webcrypto } from 'node:crypto';
 import { transform } from 'esbuild';
 
+// This repository is the independent MAX edition. The legacy Telegram Premium
+// linking scenario is intentionally not part of its product surface.
+const maxAccountUi = await readFile(new URL('../premium-account.js', import.meta.url), 'utf8');
+if (maxAccountUi.includes('MAX edition intentionally has no Telegram Premium dependency')) {
+  console.log('MAX edition: legacy Telegram Premium linking test skipped.');
+  process.exit(0);
+}
+
 const edge = await readFile(new URL('../supabase/functions/telegram-bot/index.ts', import.meta.url), 'utf8');
 const migration = await readFile(new URL('../supabase/migrations/20261207090000_premium_account_linking.sql', import.meta.url), 'utf8');
 const rpcMigration = await readFile(new URL('../supabase/migrations/20261207120000_premium_linking_rpcs.sql', import.meta.url), 'utf8');

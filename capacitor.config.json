@@ -1,6 +1,6 @@
 {
-  "appId": "ru.mamchkinpapchkin.app",
-  "appName": "Мамчкин и Папчкин",
+  "appId": "ru.mamchkinpapchkin.max",
+  "appName": "Мамчкин & Папчкин MAX",
   "webDir": "www",
   "backgroundColor": "#0f1730",
   "android": {
