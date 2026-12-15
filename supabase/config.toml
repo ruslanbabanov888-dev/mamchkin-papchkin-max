@@ -1,8 +1,13 @@
 # MAX edition is intentionally not linked to any Supabase project yet.
 # Replace this placeholder only after a dedicated MAX backend is provisioned.
-project_id = "mamchkin-papchkin-max-not-linked"
+project_id = "xutlsvcwhonwmuchrmir"
 
 # Retained source code for reference only. The MAX repository's legacy Telegram
 # deployment workflow is gated off by default; do not deploy this function.
 [functions.telegram-bot]
+verify_jwt = false
+
+[functions.max-auth]
+# The function validates signed MAX initData and issues its own short-lived session.
+# Supabase JWT verification is disabled because this endpoint has custom MAX authentication.
 verify_jwt = false
