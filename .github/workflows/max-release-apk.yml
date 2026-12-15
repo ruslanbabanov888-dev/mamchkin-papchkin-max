@@ -96,7 +96,12 @@ jobs:
           test -x "$APKSIGNER"
           "$APKSIGNER" verify --verbose "$APK"
           "$APKSIGNER" verify --print-certs "$APK" | tee "$RUNNER_TEMP/max-apk-certificate.txt"
-          grep -qi "D9:B0:C7:96:3F:84:65:AD:EA:F3:F9:41:42:B5:D2:08:46:10:24:51:9E:59:1A:37:C0:07:71:3D:B5:CB:4A:7C" "$RUNNER_TEMP/max-apk-certificate.txt"
+          EXPECTED_SHA256="d9b0c7963f8465adeaf3f94142b5d208461024519e591a37c007713db5cb4a7c"
+          ACTUAL_SHA256="$(sed -nE 's/.*certificate SHA-256 digest: ([0-9a-fA-F]+).*/\\1/p' "$RUNNER_TEMP/max-apk-certificate.txt" | tr '[:upper:]' '[:lower:]' | head -n 1)"
+          test "$ACTUAL_SHA256" = "$EXPECTED_SHA256" || {
+            echo "MAX APK certificate fingerprint mismatch."
+            exit 1
+          }
 
       - name: Upload signed MAX release APK
         uses: actions/upload-artifact@v4
