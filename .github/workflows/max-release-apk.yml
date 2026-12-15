@@ -102,7 +102,7 @@ jobs:
           "$APKSIGNER" verify --verbose "$APK"
           "$APKSIGNER" verify --print-certs "$APK" | tee "$RUNNER_TEMP/max-apk-certificate.txt"
           EXPECTED_SHA256="d9b0c7963f8465adeaf3f94142b5d208461024519e591a37c007713db5cb4a7c"
-          ACTUAL_SHA256="$(sed -nE 's/.*certificate SHA-256 digest: ([0-9a-fA-F]+).*/\\1/p' "$RUNNER_TEMP/max-apk-certificate.txt" | tr '[:upper:]' '[:lower:]' | head -n 1)"
+          ACTUAL_SHA256="$(awk '/certificate SHA-256 digest:/ { print tolower($NF); exit }' "$RUNNER_TEMP/max-apk-certificate.txt")"
           test "$ACTUAL_SHA256" = "$EXPECTED_SHA256" || {
             echo "MAX APK certificate fingerprint mismatch."
             exit 1
