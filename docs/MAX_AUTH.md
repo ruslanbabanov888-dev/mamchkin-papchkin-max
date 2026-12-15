@@ -23,7 +23,7 @@ Set these in the dedicated Supabase MAX project (Project Settings → Edge Funct
 - `MAX_SESSION_SECRET`: a random secret with at least 32 characters. Generate it in a password manager or a secure local generator.
 - `MAX_APP_ORIGIN`: exact HTTPS origin hosting the MAX Mini App, e.g. `https://your-domain.example` (origin only, no path). Keep the MAX Mini App URL unset until the app is actually ready.
 
-The endpoint's code supports `MAX_APP_ORIGIN` allowlisting. For production, set it to the exact app origin.
+The endpoint refuses to run until `MAX_APP_ORIGIN` is configured as an exact HTTPS origin. It rejects browser requests from any other origin.
 
 ## Deploy only after prerequisites
 
