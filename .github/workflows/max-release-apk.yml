@@ -5,6 +5,7 @@ on:
   push:
     branches:
       - max/release-signing
+      - max/fix-premium-gating
 
 permissions:
   contents: read
