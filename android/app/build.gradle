@@ -1,5 +1,9 @@
 apply plugin: 'com.android.application'
 
+def maxReleaseStoreFile = System.getenv('MAX_RELEASE_KEYSTORE_PATH')
+def maxReleaseStorePassword = System.getenv('MAX_RELEASE_STORE_PASSWORD')
+def maxReleaseKeyAlias = System.getenv('MAX_RELEASE_KEY_ALIAS')
+
 android {
     namespace = "ru.mamchkinpapchkin.app"
     compileSdk = rootProject.ext.compileSdkVersion
@@ -16,9 +20,22 @@ android {
             ignoreAssetsPattern = '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
         }
     }
+    signingConfigs {
+        release {
+            if (maxReleaseStoreFile && maxReleaseStorePassword && maxReleaseKeyAlias) {
+                storeFile file(maxReleaseStoreFile)
+                storePassword maxReleaseStorePassword
+                keyAlias maxReleaseKeyAlias
+                keyPassword maxReleaseStorePassword
+            }
+        }
+    }
     buildTypes {
         release {
             minifyEnabled false
+            if (maxReleaseStoreFile && maxReleaseStorePassword && maxReleaseKeyAlias) {
+                signingConfig signingConfigs.release
+            }
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
         }
     }
