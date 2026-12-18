@@ -623,7 +623,7 @@ const doingMem=Array.from({length:40},(_,i)=>MM.st[i+1]|0).filter(x=>x==1).lengt
 const expired=S.tk.filter(t=>t.s=='a'&&Date.now()>t.got+t.days*DAY).length;
 const baseButton=S.g?.on?MPI18n.t('home.continue'):MPI18n.t('home.start');
 const mode=(img,title,sub,status,button,action,kind='')=>`<article class="mode-card"><img src="${coverAsset(img)}" alt=""><h3>${title}</h3><p>${sub}</p><span class="mode-status ${kind}">${status}</span><button ${action?'onclick="'+action+'"':''} ${kind==='ready'?'disabled':''}>${button}</button></article>`;
-return `<section class="home-shell">
+return `<section class="home-shell"><div class="ny-edge-decor" aria-hidden="true"><span>🌲<br>❄<br>🌲<br>✦<br>🌲<br>❄<br>🌲</span><span>🌲<br>✦<br>🌲<br>❄<br>🌲<br>✦<br>🌲</span></div>
 <div class="home-brand"><div class="brand-kicker">${MPI18n.t('home.kicker')}</div><div class="brand-rule">✦ ${MPI18n.t('home.brand')} ✦</div></div>
 <button class="ny-home-launch" type="button" onclick="window.MPNewYearOpen()" aria-label="Открыть колоду «Новогодние воспоминания»">
  <img src="new-year-memories-cover-ru.png" alt="Новогодние воспоминания — семейная праздничная колода из 27 карточек">
@@ -1557,4 +1557,4 @@ mpMediaRefresh();
 
 })();
 
-</script><script src="vip-passes.js"></script><script src="time-capsule.js"></script></body></html>
+</script><script src="new-year-memories.js"></script><script src="vip-passes.js"></script><script src="time-capsule.js"></script></body></html>
