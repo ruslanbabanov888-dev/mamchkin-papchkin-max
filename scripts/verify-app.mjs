@@ -74,6 +74,10 @@ assert.ok(html.includes('src="i18n.js"'), 'Localization runtime must load before
 assert.ok(prepare.includes("'i18n.js'"), 'Android WebView preparation must package the localization runtime');
 assert.ok(serviceWorker.includes("'i18n.js'"), 'Service worker must cache the localization runtime for offline use');
 assert.ok(prepare.includes("'notes-storage.js'"), 'prepare-web does not copy the browser fallback bridge');
+assert.ok(prepare.includes("'new-year-memories.js'") && prepare.includes("'new-year-memories-cover-ru.png'"), 'Seasonal deck script and cover must be included in the published web bundle');
+assert.ok(serviceWorker.includes("'new-year-memories.js'") && serviceWorker.includes("'new-year-memories-cover-ru.png'"), 'Seasonal deck assets must be cached for offline use');
+assert.ok(html.includes("['newyear','Новогодние воспоминания'") && html.includes("k!=='newyear'"), 'Seasonal deck must be listed and accessible without the add-on Premium gate');
+assert.ok(html.includes('padding:0 14px 132px') && html.includes('z-index:1000') && html.includes('rgba(13,24,42,.97)'), 'Mobile bottom navigation must stay above cards with safe scroll clearance');
 assert.ok(html.includes('schemaVersion:1') && html.includes('updatedAt:new Date().toISOString()'), 'Versioned notes envelope is missing');
 const nativeAdapter = await read('../src/notes-storage.js');
 const browserFallback = await read('../notes-storage.js');
