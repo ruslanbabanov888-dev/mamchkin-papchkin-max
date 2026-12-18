@@ -349,9 +349,11 @@ nav .on{color:#79551f;font-weight:800}
 .ny-home-cta b{font-size:20px;line-height:12px}
 .ny-home-launch:active{transform:translateY(2px);box-shadow:0 0 0 3px #d9e3ef22,0 5px 15px #020916aa}
 .ny-home-caption{max-width:360px;margin:8px auto 14px;text-align:center;color:#d4dfed;font-size:12px;line-height:1.45}
+.ny-book-shortcut{display:grid;grid-template-columns:48px 1fr;grid-template-rows:auto auto;align-items:center;gap:2px 10px;width:min(100%,360px);margin:8px auto 18px;padding:12px 14px;border:1px solid #dce7f3;border-radius:16px;background:linear-gradient(145deg,#263d5a,#101c31);color:#eaf1fa;box-shadow:0 0 0 3px #dce7f31a,0 8px 20px #02091688;cursor:pointer;text-align:left}.ny-book-shortcut span{grid-row:1/3;display:grid;place-items:center;width:44px;height:44px;border:1px solid #dce7f3;border-radius:50%;background:radial-gradient(circle,#dce7f3 0%,#8298b4 65%,#263d5a 100%);color:#142238;font-size:29px;text-shadow:0 1px 2px #fff}.ny-book-shortcut b{font-size:11px;letter-spacing:.35px}.ny-book-shortcut small{color:#c6d4e5;font-size:11px}.ny-book-shortcut:active{transform:translateY(2px)}
+#app{padding-bottom:calc(132px + env(safe-area-inset-bottom,0px))!important}#nav{position:fixed!important;left:0!important;right:0!important;bottom:0!important;z-index:10000!important;display:flex!important;visibility:visible!important}
 .ny-edge-decor{position:absolute;z-index:0;top:125px;bottom:20px;left:2px;right:2px;display:flex;justify-content:space-between;pointer-events:none;opacity:.5;overflow:hidden}
 .ny-edge-decor span{display:flex;flex-direction:column;justify-content:space-around;font-size:15px;line-height:1;text-shadow:0 0 9px #b9d1e8}
-.home-brand,.tabletop,.notes-home-card,.mode-heading,.mode-grid,.home-note,.home-extra,.ny-home-launch,.ny-home-caption{position:relative;z-index:1}
+.home-brand,.tabletop,.notes-home-card,.mode-heading,.mode-grid,.home-note,.home-extra,.ny-home-launch,.ny-home-caption,.ny-book-shortcut{position:relative;z-index:1}
 .ny-deck-head{margin:12px 0;padding:17px 14px;border:1px solid #b9c8da;border-radius:15px;background:radial-gradient(ellipse at top,#2b4564,#101d32 75%);box-shadow:inset 0 0 0 3px #e1eaf51a,0 8px 22px #02091688;text-align:center;color:#e8eff8}
 .ny-deck-head .ny-kicker{font-size:10px;letter-spacing:3px;color:#c5d4e7}
 .ny-deck-head h2{margin:7px 0;color:#f1f5fb!important;font:700 28px/1.1 'Cormorant Garamond',Georgia,serif}
@@ -630,6 +632,7 @@ return `<section class="home-shell"><div class="ny-edge-decor" aria-hidden="true
  <span class="ny-home-cta">ОТКРЫТЬ НОВОГОДНИЕ ВОСПОМИНАНИЯ <b>›</b></span>
 </button>
 <div class="ny-home-caption">27 семейных историй, которые хочется сохранить. Выполненные карточки попадут в ваш семейный альбом.</div>
+<button class="ny-book-shortcut" type="button" onclick="window.MPNewYearBookOpen()" aria-label="Открыть книгу «Новогодние воспоминания»"><span aria-hidden="true">❄</span><b>ОТКРЫТЬ НОВОГОДНЮЮ КНИГУ</b><small>Сохранённые семейные истории</small></button>
 <section class="tabletop">
 <div class="tabletop-head">${MPI18n.t('home.continue')}</div>
 <div class="tabletop-main">
@@ -1331,10 +1334,10 @@ mpMediaRefresh();
 /* MP_ARCHIVE_BOOK_NATIVE_V2 — in-app books, family chapters, note photos */
 (function(){
  const oldMemBookOpen=memBookOpen;
- function mpShowBook(doc,filename){
+ function mpShowBook(doc,filename,bookKind){
   const en=MPI18n.getLanguage()==='en',t=(ru,english)=>en?english:ru;
   const old=document.getElementById('mp-book-overlay');if(old)old.remove();
-  const isNotesBook=/Kniga-zametok/i.test(filename);const titleKey=isNotesBook?'mp-notes-book-title-v1':'mp-family-book-title-v1',coverKey=isNotesBook?'mp-notes-book-cover-v1':'mp-family-book-cover-v1';
+  const isNotesBook=bookKind==='notes'||/Kniga-zametok/i.test(filename);const storageKind=bookKind==='newyear'?'newyear':isNotesBook?'notes':'memory';const titleKey='mp-'+storageKind+'-book-title-v1',coverKey='mp-'+storageKind+'-book-cover-v1';
   const originalHeading=(doc.match(/<h1>([\s\S]*?)<\/h1>/i)||[])[1]||t('Семейная книга','Family book');
   let currentTitle=localStorage.getItem(titleKey)||originalHeading.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();
   let coverData=localStorage.getItem(coverKey)||'';
@@ -1343,6 +1346,7 @@ mpMediaRefresh();
    const safe=escBook(currentTitle);
    let out=doc.replace(/<title>[\s\S]*?<\/title>/i,'<title>'+safe+'</title>');
    out=out.replace(/<h1>[\s\S]*?<\/h1>/i,'<h1>'+safe+'</h1>');
+   if(bookKind==='newyear')return window.MPBookViewer?.decorate(out,{title:currentTitle,photo:coverData,bookId:storageKind})||out;
    return window.MPBookViewer?.decorate(out,{title:currentTitle,photo:coverData})||out;
   };
   const overlay=document.createElement('div');overlay.id='mp-book-overlay';
@@ -1445,6 +1449,7 @@ mpMediaRefresh();
   }
   return out;
  }
+ window.MPNewYearBookApi={show:mpShowBook,mediaAll:mpMediaAll,mediaMarkup:mpBookMediaMarkup};
  memBookOpen=async function(){
   const en=MPI18n.getLanguage()==='en',t=(ru,english)=>en?english:ru;
   const btn=document.getElementById('mp-book-button');if(btn){btn.disabled=true;btn.textContent=t('Собираем книгу…','Preparing your book…')}
