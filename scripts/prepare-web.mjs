@@ -24,6 +24,8 @@ const files = [
   'h-team.jpg',
   'h-secret.jpg',
   'h-memories.jpg',
+  'new-year-memories-cover-ru.png',
+  'new-year-memories.js',
   'E-h-main.jpg',
   'E-h-waiting.jpg',
   'E-h-team.jpg',
