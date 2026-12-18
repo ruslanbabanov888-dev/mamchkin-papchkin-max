@@ -30,8 +30,7 @@
   return out;
  }
  window.MPNewYearView=view;
- window.MPNewYearOpen=async()=>{
-  if(!(await window.MPPremiumAccount?.requireAccess?.()))return;
+ window.MPNewYearOpen=()=>{
   const v=read();v.open=0;v.filter='all';write(v);dm='newyear';tab='decks';go();
  };
  window.MPNewYearCard=i=>{const v=read();if(i<1||i>27)return;v.open=i;write(v);go()};
