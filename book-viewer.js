@@ -11,7 +11,7 @@ function decorate(source,opts){
  const en=window.MPI18n?.getLanguage?.()==='en',tr=(ru,english)=>en?english:ru;
  const title=opts.title||d.title||tr('Семейная книга','Family book');
  const isNotes=/книга заметок/i.test(title)||!!d.querySelector('.index');
- const bookId=isNotes?'notes':'memory';
+ const bookId=opts.bookId||(isNotes?'notes':'memory');
  const pageKey='mp-book-page-'+bookId;
  const bookmarkKey='mp-book-bookmarks-'+bookId+'-v1';
  const favoriteKey='mp-book-favorites-'+bookId+'-v1';
