@@ -34,7 +34,8 @@ const OPTIONAL_FILES = [
   'addon-i18n.js',
   'printer.js',
   'premium-account.js',
-  'telegram-export.js'
+  'telegram-export.js',
+  'winter-music.js'
 ];
 
 const STATIC_DESTINATIONS = new Set([
