@@ -35,3 +35,39 @@ header h1,.gear{color:#e0eaf6!important;text-shadow:0 0 12px #b8d0eb55}
 #nav button{color:#b9c9dc!important}
 #nav button.on{color:#f1f6fc!important;text-shadow:0 0 10px #c7d9ed55}
 @media(prefers-reduced-motion:reduce){.home-shell:after{animation:none!important}}
+
+
+/* Premium winter polish: a restrained silver garland and soft seasonal highlights. */
+.home-brand{padding-top:18px}
+.home-brand:after{
+ content:"";position:absolute;top:3px;left:8%;right:8%;height:13px;pointer-events:none;opacity:.72;
+ border-top:1px solid #cbd9e9a8;border-radius:50% 50% 0 0;
+ background:
+  radial-gradient(circle at 5% 2px,#f5f8ff 0 2px,transparent 3px),
+  radial-gradient(circle at 18% 5px,#cbd9e9 0 2px,transparent 3px),
+  radial-gradient(circle at 31% 1px,#f5f8ff 0 2px,transparent 3px),
+  radial-gradient(circle at 44% 5px,#cbd9e9 0 2px,transparent 3px),
+  radial-gradient(circle at 57% 1px,#f5f8ff 0 2px,transparent 3px),
+  radial-gradient(circle at 70% 5px,#cbd9e9 0 2px,transparent 3px),
+  radial-gradient(circle at 83% 1px,#f5f8ff 0 2px,transparent 3px),
+  radial-gradient(circle at 96% 5px,#cbd9e9 0 2px,transparent 3px);
+ filter:drop-shadow(0 0 4px #dce8f6aa);animation:mpWinterGarland 4.8s ease-in-out infinite alternate
+}
+.ny-home-launch,.ny-book-shortcut{isolation:isolate}
+.ny-home-launch:focus-visible,.ny-book-shortcut:focus-visible{
+ outline:2px solid #f1f6fc;outline-offset:4px
+}
+.ny-home-launch:after{
+ content:"";position:absolute;inset:7px;border:1px solid #edf4fb66;border-radius:10px;
+ pointer-events:none;box-shadow:inset 0 0 18px #dce8f61a
+}
+.ny-home-launch{animation:mpWinterGlow 7s ease-in-out infinite}
+.ny-book-shortcut{transition:box-shadow .25s ease,border-color .25s ease}
+.ny-book-shortcut:focus-visible{box-shadow:0 0 0 4px #dce8f533,0 8px 20px #02091688}
+.mode-card img{box-shadow:0 5px 16px #02091666,0 0 10px #dce8f622}
+@keyframes mpWinterGarland{0%{opacity:.48;filter:drop-shadow(0 0 2px #dce8f655)}100%{opacity:.9;filter:drop-shadow(0 0 7px #dce8f6cc)}}
+@keyframes mpWinterGlow{0%,100%{box-shadow:0 0 0 3px #dce8f51c,0 12px 28px #02091699,0 0 14px #dce8f522}50%{box-shadow:0 0 0 3px #dce8f528,0 12px 28px #02091699,0 0 24px #dce8f655}}
+@media(prefers-reduced-motion:reduce){
+ .home-brand:after,.ny-home-launch{animation:none!important}
+ .ny-book-shortcut{transition:none!important}
+}
