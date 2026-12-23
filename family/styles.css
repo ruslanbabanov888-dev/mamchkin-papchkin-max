@@ -53,3 +53,19 @@ body:has(.landing) .page{max-width:none;padding:0;overflow:hidden}
 .landing-more h3{font-size:20px}
 @media(max-width:700px){.landing{padding:15px 18px 22px}.landing-header{height:55px}.landing-crown{font-size:30px}.landing-settings{width:45px;height:45px;font-size:25px}.landing-hero{min-height:300px;grid-template-columns:1fr .68fr}.landing-copy h1{font-size:clamp(39px,8vw,58px);letter-spacing:-1.8px;margin-bottom:18px}.landing-copy p{font-size:clamp(17px,3.6vw,24px)}.landing-art{height:260px}.landing-emblem{width:90%;border-width:8px;border-radius:30%}.landing-emblem span{font-size:72px}.landing-card{padding:23px 18px 18px;border-radius:30px}.landing-tiles{gap:17px 10px}.landing-tile-icon{height:90px;border-radius:25px;font-size:43px}.landing-tile-label{font-size:14px}.landing-ai{padding:14px;gap:12px;border-radius:25px}.landing-ai-icon{width:57px;height:57px;flex-basis:57px;border-width:3px;font-size:35px;border-radius:19px}.landing-ai-sign{font-size:18px}.landing-ai p{font-size:13px}.landing-start{width:86%;min-height:66px;font-size:22px;margin-top:20px}.landing-start span{font-size:38px}.landing-footer{letter-spacing:2px;margin-top:20px}}
 @media(max-width:390px){.landing-hero{grid-template-columns:1fr .48fr;min-height:270px}.landing-art{height:220px}.landing-emblem span{font-size:55px}.landing-tiles{gap:14px 7px}.landing-tile-icon{height:76px;font-size:37px}.landing-tile-label{font-size:12px}.landing-ai-sign{display:none}.landing-ai b{font-size:19px}.landing-ai p{font-size:12px}}
+
+
+/* Компактная сетка: четыре небольших значка в каждой строке */
+.landing-tiles{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 16px}
+.landing-tile-icon{height:88px;max-width:145px;border-radius:27px;font-size:43px}
+.landing-tile-label{font-size:clamp(13px,1.7vw,18px);line-height:1.18}
+@media(max-width:700px){
+ .landing-tiles{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 8px}
+ .landing-tile-icon{height:72px;max-width:unset;border-radius:22px;font-size:35px}
+ .landing-tile-label{font-size:12px;line-height:1.16}
+}
+@media(max-width:390px){
+ .landing-tiles{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 6px}
+ .landing-tile-icon{height:62px;border-radius:19px;font-size:30px}
+ .landing-tile-label{font-size:11px}
+}
