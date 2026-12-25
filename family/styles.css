@@ -76,3 +76,6 @@ body:has(.landing) .page{max-width:none;padding:0;overflow:hidden}
 .pantry-chip button{border:0;background:transparent;color:#536b91;font-size:18px;line-height:1;cursor:pointer}
 .recipe-results{margin-top:12px}
 .recipe-results:empty{display:none}
+
+/* Этап 1: управление жизненным циклом семейной задачи */
+.task-card{border-top:1px solid #eff3f6;padding:4px 0 12px}.task-card>.task{border-top:0}.task-actions{padding-left:45px;display:flex;flex-wrap:wrap;align-items:center;gap:7px}.task-actions .primary,.task-actions .secondary{font-size:10px;padding:7px 10px}.task-history{width:100%;margin-top:5px;color:#718397;font-size:10px}.task-history summary{cursor:pointer;color:#6685a0}.task-history p{margin:6px 0;padding-left:9px;border-left:2px solid #dce8f0;line-height:1.45}.task-card .task-main{min-width:0}.task-card .task-main b{overflow-wrap:anywhere}
