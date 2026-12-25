@@ -64,3 +64,4 @@ document.addEventListener("input",e=>{if(e.target.id==="knowledge-search"){const
 document.getElementById("mobile-menu").addEventListener("click",()=>document.querySelector(".sidebar").classList.toggle("open"));
 window.addEventListener("hashchange",()=>openModule(location.hash.slice(1)||"home"));
 renderNav();openModule(location.hash.slice(1)||"home");
+window.__familyAppStarted=true;
