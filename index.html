@@ -628,6 +628,11 @@ const baseButton=S.g?.on?MPI18n.t('home.continue'):MPI18n.t('home.start');
 const mode=(img,title,sub,status,button,action,kind='')=>`<article class="mode-card"><img src="${coverAsset(img)}" alt=""><h3>${title}</h3><p>${sub}</p><span class="mode-status ${kind}">${status}</span><button ${action?'onclick="'+action+'"':''} ${kind==='ready'?'disabled':''}>${button}</button></article>`;
 return `<section class="home-shell"><div class="ny-edge-decor" aria-hidden="true"><span>🌲<br>❄<br>🌲<br>✦<br>🌲<br>❄<br>🌲</span><span>🌲<br>✦<br>🌲<br>❄<br>🌲<br>✦<br>🌲</span></div>
 <div class="home-brand"><div class="brand-kicker">${MPI18n.t('home.kicker')}</div><div class="brand-rule">✦ ${MPI18n.t('home.brand')} ✦</div></div>
+<a href="./family/" class="family-world-entry" style="display:flex;align-items:center;gap:14px;margin:14px auto 18px;padding:13px 16px;max-width:760px;border:1px solid rgba(145,169,156,.55);border-radius:16px;background:linear-gradient(110deg,rgba(244,248,246,.97),rgba(233,241,239,.94));color:#26364b;text-decoration:none;box-shadow:0 8px 22px rgba(31,53,71,.08)">
+ <span style="display:grid;place-items:center;width:42px;height:42px;flex:0 0 42px;border-radius:13px;background:#dfece5;color:#547c68;font-size:22px">✦</span>
+ <span style="min-width:0;flex:1"><b style="display:block;font:600 16px/1.2 system-ui,sans-serif">Наш маленький мир</b><small style="display:block;margin-top:4px;color:#718397;font:12px/1.35 system-ui,sans-serif">Семейный помощник и общая история вашей команды</small></span>
+ <span style="font-size:22px;color:#648a76">›</span>
+</a>
 <button class="ny-home-launch" type="button" onclick="window.MPNewYearOpen()" aria-label="Открыть колоду «Новогодние воспоминания»">
  <img src="new-year-memories-cover-ru.png" alt="Новогодние воспоминания — семейная праздничная колода из 27 карточек">
  <span class="ny-home-cta">ОТКРЫТЬ НОВОГОДНИЕ ВОСПОМИНАНИЯ <b>›</b></span>
@@ -1565,4 +1570,4 @@ mpMediaRefresh();
 
 })();
 
-</script><script src="new-year-memories.js"></script><script src="vip-passes.js"></script><script src="time-capsule.js"></script><script src="winter-music.js"></script></body></html>
+</script><script src="new-year-memories.js"></script><script src="vip-passes.js"></script><script src="time-capsule.js"></script></body></html>
