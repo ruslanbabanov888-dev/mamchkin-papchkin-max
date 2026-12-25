@@ -69,3 +69,10 @@ body:has(.landing) .page{max-width:none;padding:0;overflow:hidden}
  .landing-tile-icon{height:62px;border-radius:19px;font-size:30px}
  .landing-tile-label{font-size:11px}
 }
+
+/* Pantry and personal recipes inside the shopping section */
+.pantry-chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 16px}
+.pantry-chip{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border-radius:20px;background:#e8eef9;color:#263d68;font-size:14px}
+.pantry-chip button{border:0;background:transparent;color:#536b91;font-size:18px;line-height:1;cursor:pointer}
+.recipe-results{margin-top:12px}
+.recipe-results:empty{display:none}
