@@ -35,7 +35,6 @@ const OPTIONAL_FILES = [
   'printer.js',
   'premium-account.js',
   'telegram-export.js',
-  'winter-music.js'
 ];
 
 const STATIC_DESTINATIONS = new Set([
