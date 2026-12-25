@@ -27,7 +27,9 @@ let events=[{title:"Семейное планирование",date:"2026-12-24"
 let diaryEntries=[{title:"Первый снег",date:"2026-12-22",body:"Сегодня заметили первый снег за окном."}];
 let shoppingItems=[{id:1,title:"Фрукты",done:false},{id:2,title:"Подгузники",done:false},{id:3,title:"Хлеб",done:true}];
 let notes=[{title:"Идея для выходных",body:"Устроить семейную прогулку и сделать фотографии на память."}];
-let pantryItems=["Картофель","Яйца","Молоко","Макароны"];\nlet savedRecipes=[{title:"Омлет с овощами",ingredients:"Яйца, молоко, овощи"}];\nlet recipeSuggestions=[];
+let pantryItems=["Картофель","Яйца","Молоко","Макароны"];
+let savedRecipes=[{title:"Омлет с овощами",ingredients:"Яйца, молоко, овощи"}];
+let recipeSuggestions=[];
 let chatMessages=[{author:"Родитель",body:"Давайте вечером обсудим планы на выходные.",time:"09:15"}];
 let reminders=[];
 const icons=Object.fromEntries(modules.map(m=>[m[0],m[2]]));
