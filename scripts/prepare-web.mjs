@@ -19,7 +19,6 @@ const files = [
   'vip-passes.js',
   'time-capsule.js',
   'winter-fairytale.css',
-  'winter-music.js',
   'emblem.png',
   'icon-silver.svg',
   'h-waiting.jpg',
