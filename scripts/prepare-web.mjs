@@ -56,4 +56,7 @@ for (const file of files) {
 
 await cp(resolve(root, 'assets/audio'), resolve(webDir, 'assets/audio'), { recursive: true });
 
+// Publish the isolated Family Helper prototype as /family/ inside the MAX web app.
+await cp(resolve(root, 'family'), resolve(webDir, 'family'), { recursive: true });
+
 console.log(`Prepared ${files.length} web assets plus soundtrack directory in www/ for Capacitor.`);
