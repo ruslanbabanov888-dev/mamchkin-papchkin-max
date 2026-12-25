@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f4f8fb"><title>Семейный помощник</title>
+<link rel="stylesheet" href="./styles.css?v=family-preview-20261225-2">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <a class="brand" href="#home"><span class="brand-mark">С</span><span><b>Семейный</b><small>помощник</small></span></a>
+    <div class="family-switch"><span class="family-avatar">М</span><span><b>Моя семья</b><small>Демо-пространство</small></span><span class="chevron">⌄</span></div>
+    <nav id="side-nav" aria-label="Основная навигация"></nav>
+    <div class="sidebar-note"><span>✦</span><p>Маленькие шаги каждый день — большая поддержка для всей семьи.</p></div>
+    <div class="profile"><div class="profile-avatar">Р</div><span><b>Родитель</b><small>Демо-профиль</small></span><span class="more">•••</span></div>
+  </aside>
+  <main class="main">
+    <header class="topbar"><button class="mobile-brand" id="mobile-menu" aria-label="Открыть меню">☰</button><div class="breadcrumbs">Моя семья <span>/</span> <b id="crumb">Главная</b></div><div class="top-actions"><span class="demo-label">ДЕМО-РЕЖИМ</span><span class="icon-button" aria-hidden="true">♧</span></div></header>
+    <section class="page" id="page" aria-live="polite"></section>
+    <nav class="bottom-nav" id="bottom-nav" aria-label="Нижняя навигация"></nav>
+  </main>
+</div>
+<script>
+(function(){
+  function showFailure(message){
+    var page=document.getElementById("page");
+    if(!page)return;
+    page.innerHTML='<div style="max-width:680px;margin:32px auto;padding:24px;border:1px solid #d8a4a4;border-radius:16px;background:#fff;color:#26364b;font:16px/1.5 system-ui"><h2 style="margin-top:0">Не удалось запустить прототип</h2><p>Страница открылась, но приложение не загрузилось или завершилось с ошибкой.</p><pre style="white-space:pre-wrap;overflow-wrap:anywhere;background:#f4f6f9;padding:12px;border-radius:8px">'+String(message).replace(/[&<>]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;"}[c]})+'</pre><p>Проверьте подключение и сообщите этот текст разработчику. Данные демо не затронуты.</p></div>';
+  }
+  window.addEventListener("error",function(e){
+    if(e.target&&e.target.tagName==="SCRIPT"){showFailure("Не загрузился файл: "+(e.target.src||"app.js"));return;}
+    if(e.message)showFailure(e.message+" ("+(e.filename||"")+" : "+(e.lineno||"")+")");
+  },true);
+  window.addEventListener("unhandledrejection",function(e){showFailure("Ошибка выполнения: "+(e.reason&&e.reason.message||e.reason||"неизвестная ошибка"));});
+  window.setTimeout(function(){
+    if(!window.__familyAppStarted)showFailure("Приложение не подтвердило запуск за 2 секунды. Проверьте загрузку app.js.");
+  },2000);
+})();
+</script>
+<script src="./app.js?v=family-preview-20261225-2"></script>
+</body></html>
