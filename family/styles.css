@@ -82,3 +82,21 @@ body:has(.landing) .page{max-width:none;padding:0;overflow:hidden}
 
 /* Interactive summary cards on the Today screen */
 .home-stats{gap:12px}.home-stat{appearance:none;font:inherit;text-align:left;color:inherit;cursor:pointer;min-width:0;width:100%;border:1px solid #e5ebf1;transition:border-color .16s ease,background .16s ease,box-shadow .16s ease}.home-stat:hover{border-color:#a9bdd1}.home-stat.is-active{border-color:#7898b7;background:#f2f6fa;box-shadow:inset 0 0 0 1px #7898b7}.home-stat .stat-top,.home-stat strong,.home-stat small{display:block}.home-detail{min-height:132px}.home-detail .panel-head{margin-bottom:12px}.home-detail .task-card:last-child,.home-detail .entry:last-child{margin-bottom:0}@media(max-width:640px){.home-stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.home-stat{padding:10px 8px}.home-stat .stat-top{font-size:10px;line-height:1.25}.home-stat strong{font-size:23px}.home-stat small{font-size:9px;line-height:1.25}.home-detail{padding:14px}}
+
+/* Наш маленький мир — компактный семейный прогресс */
+.family-world-card{background:#fff;border:1px solid var(--line);border-radius:15px;box-shadow:var(--shadow);padding:16px 18px;margin:0 0 18px}
+.family-world-top{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.family-world-top h2{font-size:18px;line-height:1.2;margin:5px 0 3px;color:#29445b}
+.family-world-top p{font-size:11px;color:var(--muted);margin:0}
+.family-level-mark{width:42px;height:42px;flex:0 0 42px;border-radius:50%;display:grid;place-items:center;background:#edf4f1;color:#4c927b;font-size:13px;font-weight:800;border:1px solid #dcebe3}
+.family-xp-line,.family-world-bottom{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.family-xp-line{font-size:11px;color:#607488;margin:14px 0 7px}
+.family-xp-line span{font-weight:750;color:#477a68;font-variant-numeric:tabular-nums}
+.family-xp-track{height:7px;border-radius:20px;background:#edf1f3;overflow:hidden}
+.family-xp-track span{display:block;height:100%;border-radius:20px;background:#8ead97;transition:width .25s ease}
+.family-world-bottom{margin-top:8px;font-size:10px;color:#8493a0;flex-wrap:wrap}
+.family-game-link{display:flex;align-items:center;gap:16px;background:#fff;border:1px solid var(--line);border-radius:15px;padding:20px;margin-top:14px}
+.family-game-link .quick-icon{flex:0 0 44px}
+.family-game-link p{font-size:12px;color:var(--muted);margin:5px 0 12px}
+.family-game-link .primary{display:inline-flex;text-decoration:none}
+@media(max-width:640px){.family-world-card{padding:14px}.family-world-bottom{font-size:9px}.family-game-link{align-items:flex-start;padding:15px}}
