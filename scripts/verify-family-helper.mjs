@@ -67,13 +67,24 @@ const required = [
   ['./styles.css', appHtml],
 
   ['SHOPPING_STORAGE_KEY', app],
+  ['mp-family-shopping-v2', app],
+  ['mp-family-shopping-v1', app],
+  ['function shoppingCategoryFor', app],
+  ['function normalizeShoppingItem', app],
+  ['SHOPPING_CATEGORIES', app],
   ['data-shop-filter="needed"', app],
   ['data-shop-filter="bought"', app],
-  ['data-shop-delete', app],
+  ['data-shop-filter="favorites"', app],
+  ['data-shop-favorite', app],
+  ['data-shop-category', app],
+  ['data-shop-repeat', app],
+  ['Недавно покупали', app],
+  ['name="quantity"', app],
   ['function saveShoppingItems', app],
-  ['mp-family-shopping-v1', app],
   ['shopping-quick-form', styles],
-  ['shopping-tabs', styles],
+  ['shopping-category-heading', styles],
+  ['shopping-favorite', styles],
+  ['shopping-recent-row', styles],
 ];
 for (const [needle, source] of required) {
   if (!source.includes(needle)) throw new Error('Family Helper check failed: missing ' + needle);
@@ -88,4 +99,4 @@ if (app.includes('supabase.from("tasks")')) throw new Error('Local task prototyp
 if (game.includes('winter-music.js') || build.includes('winter-music.js') || sw.includes('winter-music.js')) {
   throw new Error('Seasonal winter music is still included');
 }
-console.log('Family Helper checks passed: syntax, navigation, task filters, recurrence, subtasks, progression and no winter music.');
+console.log('Family Helper checks passed: syntax, navigation, task filters, recurrence, subtasks, shopping v2 migration hooks, categories, favorites, recent purchases, quantity, progression and no winter music.');
