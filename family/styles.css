@@ -109,3 +109,15 @@ body:has(.landing) .page{max-width:none;padding:0;overflow:hidden}
 .family-game-link .game-arrow{margin-left:auto;font-size:25px;color:#648a76}
 .family-game-link small{display:block;margin-top:4px;color:var(--muted);font-size:11px}
 @media(max-width:760px){.home-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.home-stat{padding:11px 10px}.home-stat .stat-top{font-size:11px;min-height:28px}.home-stat strong{font-size:23px}.home-stat small{font-size:10px}.home-detail{padding:14px}}
+
+/* Three compact shortcuts on the simplified Quest of the Day screen */
+.quest-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:4px 0 20px}
+.quest-tile{display:flex;flex-direction:column;align-items:flex-start;gap:7px;min-width:0;padding:16px;text-decoration:none;color:inherit;transition:transform .15s,border-color .15s}
+.quest-tile:hover{transform:translateY(-2px);border-color:#b8cbd9}
+.quest-icon{width:36px;height:36px;border-radius:12px;background:#edf4f8;color:#477b9e;display:grid;place-items:center;font-size:19px;margin-bottom:3px}
+.quest-tile:nth-child(2) .quest-icon{background:#edf4ec;color:#668568}
+.quest-tile:nth-child(3) .quest-icon{background:#f3eef8;color:#80649b}
+.quest-tile .stat-top{font-size:12px;font-weight:650;color:#607488}
+.quest-tile strong{font-size:27px;margin:0}
+.quest-tile small{font-size:10px;color:#91a0ad}
+@media(max-width:640px){.quest-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.quest-tile{padding:11px 9px;gap:6px;border-radius:13px}.quest-icon{width:31px;height:31px;font-size:17px}.quest-tile .stat-top{font-size:10px}.quest-tile strong{font-size:22px}.quest-tile small{font-size:9px}}
