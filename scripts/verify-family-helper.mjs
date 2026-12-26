@@ -10,6 +10,16 @@ const build = await readFile(new URL('scripts/prepare-web.mjs', root), 'utf8');
 const sw = await readFile(new URL('sw.js', root), 'utf8');
 
 new Function(app);
+const { nextTaskDate } = new Function(app + '\\nreturn { nextTaskDate };')();
+const recurrenceDates = [
+  ['daily rollover', nextTaskDate('2026-12-31', 'daily'), '2027-01-01'],
+  ['weekly rollover', nextTaskDate('2026-12-28', 'weekly'), '2027-01-04'],
+  ['monthly short month', nextTaskDate('2026-01-31', 'monthly'), '2026-02-28'],
+  ['monthly year rollover', nextTaskDate('2026-12-31', 'monthly'), '2027-01-31']
+];
+for (const [label, actual, expected] of recurrenceDates) {
+  if (actual !== expected) throw new Error('Recurring task date check failed: ' + label + ' (' + actual + ')');
+}
 
 const required = [
   ['Квест дня', app],
@@ -37,6 +47,13 @@ const required = [
   ['data-task-filter="done"', app],
   ['t.date<=today', app],
   ['"Просрочено · "', app],
+  ['name="recurrence"', app],
+  ['function nextTaskDate', app],
+  ['nextTaskDate(t.date,t.recurrence)', app],
+  ['Для повторяющейся задачи укажите дату первого выполнения.', app],
+  ['Каждый день', app],
+  ['Каждую неделю', app],
+  ['Каждый месяц', app],
   ['data-task-action="toggle"', app],
   ['mp-family-tasks-v1', app],
   ['name="priority"', app],
@@ -49,7 +66,7 @@ for (const [needle, source] of required) {
   if (!source.includes(needle)) throw new Error('Family Helper check failed: missing ' + needle);
 }
 if (!styles.includes('.family-world-card')) throw new Error('Family Helper styles are missing');
-for (const selector of ['.task-quick-form', '.task-view-tabs', '.task-check', '.task-meta.priority-high']) {
+for (const selector of ['.task-quick-form', '.task-view-tabs', '.task-check', '.task-meta.priority-high', '.task-meta.task-recurring']) {
   if (!styles.includes(selector)) throw new Error('Family task styles are missing: ' + selector);
 }
 if (!build.includes("resolve(root, 'family')")) throw new Error('Family Helper is not included in the MAX web build');
