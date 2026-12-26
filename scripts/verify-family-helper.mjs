@@ -10,7 +10,9 @@ const build = await readFile(new URL('scripts/prepare-web.mjs', root), 'utf8');
 const sw = await readFile(new URL('sw.js', root), 'utf8');
 
 new Function(app);
-const { nextTaskDate } = new Function(app + '\nreturn { nextTaskDate };')();
+const nextTaskDateSource = app.match(/function nextTaskDate\([^\n]+/);
+if (!nextTaskDateSource) throw new Error('Recurring task date helper is missing');
+const nextTaskDate = new Function(nextTaskDateSource[0] + '\nreturn nextTaskDate;')();
 const recurrenceDates = [
   ['daily rollover', nextTaskDate('2026-12-31', 'daily'), '2027-01-01'],
   ['weekly rollover', nextTaskDate('2026-12-28', 'weekly'), '2027-01-04'],
