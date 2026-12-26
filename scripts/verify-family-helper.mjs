@@ -64,7 +64,16 @@ const required = [
   ['subtasks:(t.subtasks||[])', app],
   ['handoff-form', app],
   ['./app.js', appHtml],
-  ['./styles.css', appHtml]
+  ['./styles.css', appHtml],
+
+  ['SHOPPING_STORAGE_KEY', app],
+  ['data-shop-filter="needed"', app],
+  ['data-shop-filter="bought"', app],
+  ['data-shop-delete', app],
+  ['function saveShoppingItems', app],
+  ['mp-family-shopping-v1', app],
+  ['shopping-quick-form', styles],
+  ['shopping-tabs', styles],
 ];
 for (const [needle, source] of required) {
   if (!source.includes(needle)) throw new Error('Family Helper check failed: missing ' + needle);
