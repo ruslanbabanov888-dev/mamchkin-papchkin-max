@@ -35,6 +35,8 @@ const required = [
   ['data-task-filter="today"', app],
   ['data-task-filter="upcoming"', app],
   ['data-task-filter="done"', app],
+  ['t.date<=today', app],
+  ['"Просрочено · "', app],
   ['data-task-action="toggle"', app],
   ['mp-family-tasks-v1', app],
   ['name="priority"', app],
