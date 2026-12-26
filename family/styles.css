@@ -141,3 +141,12 @@ body:has(.landing) .page{max-width:none;padding:0;overflow:hidden}
 @media(max-width:520px){.task-quick-panel{padding:13px}.task-quick-form{gap:7px}.task-quick-form input{height:44px;font-size:13px}.task-quick-form .primary{min-width:83px;padding:9px 10px}.task-options-grid{gap:8px}.task-view-tabs{margin-right:-2px}.task-view-tabs button{padding:9px 10px;font-size:10px}.task-actions-modern{opacity:1;flex-wrap:nowrap}.task-more{font-size:9px;padding:5px 3px}.task-modern{gap:8px}}
 
 .task-meta.task-recurring{background:#edf4f0;color:#628573}
+
+
+/* Крупная и заметная навигация домой на внутренних экранах */
+.page-heading-actions{display:flex;align-items:center;gap:10px;flex:0 0 auto}
+.page-home-button{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:0 16px;border:1px solid #cbd8e3;border-radius:12px;background:#fff;color:#355873;text-decoration:none;font-size:13px;font-weight:700;box-shadow:0 2px 7px rgba(43,70,94,.06)}
+.page-home-button span{font-size:23px;line-height:1}
+.page-home-button:active{background:#edf4f8;transform:scale(.98)}
+.task-actions-modern .task-delete{min-height:32px;padding:6px 10px;border:1px solid #f0dddd;border-radius:8px;background:#fff7f7;color:#a45f5f;font-size:11px;font-weight:650;opacity:1}
+@media(max-width:600px){.page-heading{align-items:flex-start;flex-direction:column;gap:12px}.page-heading-actions{width:100%;justify-content:space-between}.page-home-button{min-height:46px;padding:0 17px;font-size:14px}.page-home-button span{font-size:25px}.date-pill{padding:9px 11px}.task-actions-modern{flex-wrap:wrap;justify-content:flex-start}.task-actions-modern .task-delete{min-height:36px;padding:7px 12px;font-size:11px}}
