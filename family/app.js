@@ -69,20 +69,15 @@ function taskRows(list=tasks){return list.slice().sort((a,b)=>(a.date+a.time).lo
 let homeTab="tasks";
 function home(){
  const date=new Date(),label=date.toLocaleDateString("ru-RU",{weekday:"long",day:"numeric",month:"long"});
- const todaysTasks=tasks.filter(t=>t.date===today&&t.status!=="done");
- const todaysEvents=events.filter(e=>e.date===today).sort((a,b)=>(a.time||"").localeCompare(b.time||""));
- const hasItems=todaysTasks.length||todaysEvents.length;
- let content='<div class="panel-head"><h3>План на сегодня</h3><span class="status">'+(todaysTasks.length+todaysEvents.length)+' пунктов</span></div>';
- if(todaysTasks.length){
-  content+='<div class="subheading">Семейные дела</div>'+taskRows(todaysTasks);
- }
- if(todaysEvents.length){
-  content+='<div class="subheading">События</div>'+todaysEvents.map(e=>'<div class="task"><span class="task-dot">◷</span><div class="task-main"><b>'+escapeHtml(e.title)+'</b><small>'+escapeHtml(e.time||"Время не указано")+'</small></div></div>').join("");
- }
- if(!hasItems)content+='<p class="empty-note">На сегодня пока ничего не запланировано. Можно спокойно провести день или добавить семейное дело.</p>';
+ const taskCount=tasks.filter(t=>t.date===today&&t.status!=="done").length;
+ const shoppingCount=shoppingItems.filter(x=>!x.done).length;
+ const eventCount=events.filter(e=>e.date===today).length;
  return heading("Квест дня",label,"НАШ МАЛЕНЬКИЙ МИР")
- +'<section class="panel home-detail">'+content+'</section>'
- +'<div class="grid quick-grid"><a class="quick" href="#tasks" data-id="tasks"><span class="quick-icon">＋</span><b>Добавить дело</b></a><a class="quick" href="#calendar" data-id="calendar"><span class="quick-icon">▦</span><b>Открыть календарь</b></a></div>';
+ +'<div class="grid quest-grid">'
+ +'<a class="stat quest-tile" href="#tasks" data-id="tasks"><span class="quest-icon">✓</span><span class="stat-top">Задачи</span><strong>'+taskCount+'</strong><small>На сегодня</small></a>'
+ +'<a class="stat quest-tile" href="#shopping" data-id="shopping"><span class="quest-icon">▤</span><span class="stat-top">Покупки</span><strong>'+shoppingCount+'</strong><small>В списке</small></a>'
+ +'<a class="stat quest-tile" href="#calendar" data-id="calendar"><span class="quest-icon">◷</span><span class="stat-top">События</span><strong>'+eventCount+'</strong><small>На сегодня</small></a>'
+ +'</div>';
 }
 function card(m){return '<a class="module-card" href="#'+m[0]+'" data-id="'+m[0]+'"><span class="quick-icon">'+m[2]+'</span><b>'+m[1]+'</b><p>'+m[3]+'</p></a>'}
 function taskPage(){return heading("Семейные задачи","У каждой задачи есть ответственный, срок, понятный статус и история передачи.","ЗАДАЧИ")+'<section class="panel"><div class="panel-head"><h3>Новое семейное дело</h3></div><form id="task-form" class="demo-form"><label>Что нужно сделать<input name="title" maxlength="100" placeholder="Например, купить продукты" required></label><div class="form-row"><label>Дата<input name="date" type="date" value="'+today+'" required></label><label>Время<input name="time" type="time" value="18:00"></label></div><label>Кто отвечает<select name="owner"><option>Вместе</option><option>Родитель</option><option>Второй родитель</option></select></label><button class="primary" type="submit">Создать задачу</button></form></section><section class="panel list-panel"><div class="panel-head"><h3>Все задачи</h3><span class="status">'+tasks.filter(t=>t.status!=="done").length+' активных</span></div>'+(tasks.length?taskRows():'<p class="empty-note">Пока задач нет. Добавьте первое семейное дело.</p>')+'</section><p class="demo-hint">Это локальный прототип: данные не отправляются на сервер и исчезнут после перезагрузки. Используйте только вымышленные сведения.</p>'}
