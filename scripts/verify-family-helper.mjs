@@ -23,6 +23,44 @@ for (const [label, actual, expected] of recurrenceDates) {
   if (actual !== expected) throw new Error('Recurring task date check failed: ' + label + ' (' + actual + ')');
 }
 
+const categorySource = app.match(/function shoppingCategoryFor\\(title\\)\\{[\\s\\S]*?\\n\\}/)?.[0];
+if (!categorySource) throw new Error('Shopping category helper is missing');
+const shoppingCategoryFor = new Function(categorySource + '\\nreturn shoppingCategoryFor;')();
+const categoryCases = [
+  ['Молоко', 'Молочные продукты'],
+  ['Подгузники', 'Детское'],
+  ['Яблоки', 'Овощи и фрукты'],
+  ['Хлеб', 'Хлеб и выпечка'],
+  ['Рис', 'Бакалея'],
+  ['Неизвестный товар', 'Другое']
+];
+for (const [title, expected] of categoryCases) {
+  const actual = shoppingCategoryFor(title);
+  if (actual !== expected) throw new Error('Shopping category check failed: ' + title + ' → ' + actual);
+}
+const normalizeSource = app.match(/function normalizeShoppingItem\\(item,index=0\\)\\{[\\s\\S]*?\\n\\}/)?.[0];
+const loadSource = app.match(/function loadShoppingItems\\(\\)\\{[\\s\\S]*?\\n\\}/)?.[0];
+if (!normalizeSource || !loadSource) throw new Error('Shopping migration helpers are missing');
+const normalizeShoppingItem = new Function('SHOPPING_CATEGORIES', 'shoppingCategoryFor', normalizeSource + '\\nreturn normalizeShoppingItem;')(
+  ['Овощи и фрукты', 'Молочные продукты', 'Мясо и рыба', 'Хлеб и выпечка', 'Бакалея', 'Напитки', 'Детское', 'Бытовое', 'Другое'],
+  shoppingCategoryFor
+);
+const legacyData = JSON.stringify([{id:71,title:'Молоко',done:true},{id:72,title:'Банан',done:false}]);
+const storageData = {'mp-family-shopping-v1': legacyData};
+const mockStorage = {
+  getItem(key) { return Object.prototype.hasOwnProperty.call(storageData, key) ? storageData[key] : null; },
+  setItem(key, value) { storageData[key] = value; }
+};
+const loadShoppingItems = new Function('localStorage', 'SHOPPING_STORAGE_KEY', 'LEGACY_SHOPPING_STORAGE_KEY', 'normalizeShoppingItem', loadSource + '\\nreturn loadShoppingItems;')(
+  mockStorage, 'mp-family-shopping-v2', 'mp-family-shopping-v1', normalizeShoppingItem
+);
+const migratedShopping = loadShoppingItems();
+if (migratedShopping.length !== 2 || migratedShopping[0].id !== 71 || !migratedShopping[0].done ||
+    migratedShopping[0].category !== 'Молочные продукты' || !migratedShopping[0].purchasedAt ||
+    !storageData['mp-family-shopping-v2'] || storageData['mp-family-shopping-v1'] !== legacyData) {
+  throw new Error('Shopping v1 → v2 migration check failed');
+}
+
 const required = [
   ['Квест дня', app],
   ['Книга взросления и открытия навыков', app],
