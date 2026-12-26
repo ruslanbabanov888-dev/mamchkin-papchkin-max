@@ -150,3 +150,16 @@ body:has(.landing) .page{max-width:none;padding:0;overflow:hidden}
 .page-home-button:active{background:#edf4f8;transform:scale(.98)}
 .task-actions-modern .task-delete{min-height:32px;padding:6px 10px;border:1px solid #f0dddd;border-radius:8px;background:#fff7f7;color:#a45f5f;font-size:11px;font-weight:650;opacity:1}
 @media(max-width:600px){.page-heading{align-items:flex-start;flex-direction:column;gap:12px}.page-heading-actions{width:100%;justify-content:space-between}.page-home-button{min-height:46px;padding:0 17px;font-size:14px}.page-home-button span{font-size:25px}.date-pill{padding:9px 11px}.task-actions-modern{flex-wrap:wrap;justify-content:flex-start}.task-actions-modern .task-delete{min-height:36px;padding:7px 12px;font-size:11px}}
+
+
+/* Подзадачи семейного планировщика */
+.task-subtasks{margin:8px 0 2px 34px;border-top:1px solid #eef2f5;padding-top:7px;color:#718397;font-size:11px}
+.task-subtasks summary{cursor:pointer;color:#6685a0;font-weight:600;list-style-position:inside}
+.subtask-list{display:grid;gap:7px;padding:8px 0 4px 3px}
+.subtask-row{display:flex;align-items:center;gap:8px;color:#52677b;font-size:12px;cursor:pointer}
+.subtask-row input{width:16px;height:16px;accent-color:#7898b7;flex:0 0 auto}
+.subtask-row .subtask-done{text-decoration:line-through;color:#9ba8b2}
+.subtask-form{display:flex;gap:7px;padding:9px 0 3px}
+.subtask-form input{min-width:0;flex:1;height:36px;border:1px solid #dfe7ed;border-radius:8px;padding:0 10px;font:inherit;font-size:12px}
+.subtask-form .secondary{white-space:nowrap;padding:7px 10px;font-size:11px}
+@media(max-width:520px){.task-subtasks{margin-left:28px}.subtask-form input{font-size:11px}}
