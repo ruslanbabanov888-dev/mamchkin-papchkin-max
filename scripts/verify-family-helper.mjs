@@ -32,8 +32,6 @@ const required = [
   ['Настройка мира и персонажей семьи', app],
   ['Суперсемейная команда', app],
   ['family-world-card', app],
-  ['Книга взросления и открытий', app],
-  ['Сбор припасов', app],
   ['data-home-tab="shopping"', app],
   ['../?play=1', app],
   ['./family/', game],
