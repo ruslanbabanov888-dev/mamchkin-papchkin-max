@@ -58,6 +58,10 @@ const required = [
   ['mp-family-tasks-v1', app],
   ['name="priority"', app],
   ['name="category"', app],
+  ['Подзадачи', app],
+  ['data-subtask-toggle', app],
+  ['subtask-form', app],
+  ['subtasks:(t.subtasks||[])', app],
   ['handoff-form', app],
   ['./app.js', appHtml],
   ['./styles.css', appHtml]
@@ -66,7 +70,7 @@ for (const [needle, source] of required) {
   if (!source.includes(needle)) throw new Error('Family Helper check failed: missing ' + needle);
 }
 if (!styles.includes('.family-world-card')) throw new Error('Family Helper styles are missing');
-for (const selector of ['.task-quick-form', '.task-view-tabs', '.task-check', '.task-meta.priority-high', '.task-meta.task-recurring', '.page-home-button', '.task-delete']) {
+for (const selector of ['.task-quick-form', '.task-view-tabs', '.task-check', '.task-meta.priority-high', '.task-meta.task-recurring', '.page-home-button', '.task-delete', '.task-subtasks', '.subtask-row', '.subtask-form']) {
   if (!styles.includes(selector)) throw new Error('Family task styles are missing: ' + selector);
 }
 if (!build.includes("resolve(root, 'family')")) throw new Error('Family Helper is not included in the MAX web build');
@@ -75,4 +79,4 @@ if (app.includes('supabase.from("tasks")')) throw new Error('Local task prototyp
 if (game.includes('winter-music.js') || build.includes('winter-music.js') || sw.includes('winter-music.js')) {
   throw new Error('Seasonal winter music is still included');
 }
-console.log('Family Helper checks passed: syntax, navigation, labels, progression and no winter music.');
+console.log('Family Helper checks passed: syntax, navigation, task filters, recurrence, subtasks, progression and no winter music.');
