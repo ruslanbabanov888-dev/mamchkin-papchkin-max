@@ -132,3 +132,14 @@ body:has(.landing) .page{max-width:none;padding:0;overflow:hidden}
 .handoff-form label{display:grid;gap:5px;color:#718397;font-size:10px}
 .handoff-form input,.handoff-form select{min-width:0;width:100%;height:36px;border:1px solid var(--line);border-radius:8px;padding:7px 9px;background:#fff;color:var(--ink);font:inherit;font-size:11px}
 @media(max-width:600px){.handoff-form{grid-template-columns:1fr 1fr}.handoff-form button{width:100%}.task-filters button{flex:1;padding:8px 7px}}
+
+
+/* Task manager: compact filters, edit form and inline handoff */
+.task-filters{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 12px}
+.task-filters button{border:1px solid var(--line);background:#fff;color:#6b7f91;border-radius:20px;padding:8px 13px;font-size:10px;cursor:pointer}
+.task-filters button.selected{background:#edf4f8;border-color:#a9c0d2;color:#355f7d;font-weight:700}
+.task-form-actions{display:flex;flex-wrap:wrap;gap:8px}
+.handoff-form{display:grid;grid-template-columns:1fr 1.4fr auto auto;align-items:end;gap:8px;width:100%;padding:12px;margin:8px 0;background:#f7fafc;border:1px solid #e6edf2;border-radius:12px}
+.handoff-form label{display:grid;gap:5px;color:#718397;font-size:10px}
+.handoff-form input,.handoff-form select{min-width:0;width:100%;height:36px;border:1px solid var(--line);border-radius:8px;padding:7px 9px;background:#fff;color:var(--ink);font:inherit;font-size:11px}
+@media(max-width:600px){.handoff-form{grid-template-columns:1fr 1fr}.handoff-form button{width:100%}.task-filters button{flex:1;padding:8px 7px}}
