@@ -32,7 +32,6 @@ const required = [
   ['Настройка мира и персонажей семьи', app],
   ['Суперсемейная команда', app],
   ['family-world-card', app],
-  ['Сегодняшнее приключение семьи', app],
   ['Книга взросления и открытий', app],
   ['Сбор припасов', app],
   ['data-home-tab="shopping"', app],
@@ -57,6 +56,9 @@ const required = [
   ['Каждую неделю', app],
   ['Каждый месяц', app],
   ['data-task-action="toggle"', app],
+  ['page-home-button', app],
+  ['Домой', app],
+  ['Удалить просроченную задачу', app],
   ['mp-family-tasks-v1', app],
   ['name="priority"', app],
   ['name="category"', app],
@@ -68,7 +70,7 @@ for (const [needle, source] of required) {
   if (!source.includes(needle)) throw new Error('Family Helper check failed: missing ' + needle);
 }
 if (!styles.includes('.family-world-card')) throw new Error('Family Helper styles are missing');
-for (const selector of ['.task-quick-form', '.task-view-tabs', '.task-check', '.task-meta.priority-high', '.task-meta.task-recurring']) {
+for (const selector of ['.task-quick-form', '.task-view-tabs', '.task-check', '.task-meta.priority-high', '.task-meta.task-recurring', '.page-home-button', '.task-delete']) {
   if (!styles.includes(selector)) throw new Error('Family task styles are missing: ' + selector);
 }
 if (!build.includes("resolve(root, 'family')")) throw new Error('Family Helper is not included in the MAX web build');
