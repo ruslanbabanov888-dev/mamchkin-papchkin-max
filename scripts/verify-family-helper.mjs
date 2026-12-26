@@ -3,12 +3,25 @@ import { readFile } from 'node:fs/promises';
 const root = new URL('../', import.meta.url);
 const app = await readFile(new URL('family/app.js', root), 'utf8');
 const html = await readFile(new URL('family/index.html', root), 'utf8');
+const appHtml = await readFile(new URL('family/app.html', root), 'utf8');
 const styles = await readFile(new URL('family/styles.css', root), 'utf8');
 const game = await readFile(new URL('index.html', root), 'utf8');
 const build = await readFile(new URL('scripts/prepare-web.mjs', root), 'utf8');
 const sw = await readFile(new URL('sw.js', root), 'utf8');
 
 new Function(app);
+const nextTaskDateSource = app.match(/function nextTaskDate\([^\n]+/);
+if (!nextTaskDateSource) throw new Error('Recurring task date helper is missing');
+const nextTaskDate = new Function(nextTaskDateSource[0] + '\nreturn nextTaskDate;')();
+const recurrenceDates = [
+  ['daily rollover', nextTaskDate('2026-12-31', 'daily'), '2027-01-01'],
+  ['weekly rollover', nextTaskDate('2026-12-28', 'weekly'), '2027-01-04'],
+  ['monthly short month', nextTaskDate('2026-01-31', 'monthly'), '2026-02-28'],
+  ['monthly year rollover', nextTaskDate('2026-12-31', 'monthly'), '2027-01-31']
+];
+for (const [label, actual, expected] of recurrenceDates) {
+  if (actual !== expected) throw new Error('Recurring task date check failed: ' + label + ' (' + actual + ')');
+}
 
 const required = [
   ['Квест дня', app],
@@ -19,19 +32,51 @@ const required = [
   ['Настройка мира и персонажей семьи', app],
   ['Суперсемейная команда', app],
   ['family-world-card', app],
-  ['Сегодняшнее приключение семьи', app],
-  ['Книга взросления и открытий', app],
-  ['Сбор припасов', app],
-  ['data-home-tab="shopping"', app],
   ['../?play=1', app],
   ['./family/', game],
-  ['Наш маленький мир', html]
+  ['Наш маленький мир', html],
+  ['Что нужно сделать?', app],
+  ['Входящие', app],
+  ['Предстоящие', app],
+  ['Выполненные', app],
+  ['data-task-filter="inbox"', app],
+  ['data-task-filter="today"', app],
+  ['data-task-filter="upcoming"', app],
+  ['data-task-filter="done"', app],
+  ['t.date<=today', app],
+  ['"Просрочено · "', app],
+  ['name="recurrence"', app],
+  ['function nextTaskDate', app],
+  ['Для повторяющейся задачи укажите дату первого выполнения.', app],
+  ['Каждый день', app],
+  ['Каждую неделю', app],
+  ['Каждый месяц', app],
+  ['data-task-action="toggle"', app],
+  ['page-home-button', app],
+  ['Домой', app],
+  ['Удалить просроченную задачу', app],
+  ['mp-family-tasks-v1', app],
+  ['name="priority"', app],
+  ['name="category"', app],
+  ['Подзадачи', app],
+  ['data-subtask-toggle', app],
+  ['subtask-form', app],
+  ['subtasks:(t.subtasks||[])', app],
+  ['handoff-form', app],
+  ['./app.js', appHtml],
+  ['./styles.css', appHtml]
 ];
 for (const [needle, source] of required) {
   if (!source.includes(needle)) throw new Error('Family Helper check failed: missing ' + needle);
 }
 if (!styles.includes('.family-world-card')) throw new Error('Family Helper styles are missing');
+for (const selector of ['.task-quick-form', '.task-view-tabs', '.task-check', '.task-meta.priority-high', '.task-meta.task-recurring', '.page-home-button', '.task-delete', '.task-subtasks', '.subtask-row', '.subtask-form']) {
+  if (!styles.includes(selector)) throw new Error('Family task styles are missing: ' + selector);
+}
+if (!build.includes("resolve(root, 'family')")) throw new Error('Family Helper is not included in the MAX web build');
+if (!app.includes('function normalizeTask')) throw new Error('Task migration for existing local data is missing');
+if (app.includes('supabase.from("tasks")')) throw new Error('Local task prototype must not write to Supabase');
 if (game.includes('winter-music.js') || build.includes('winter-music.js') || sw.includes('winter-music.js')) {
   throw new Error('Seasonal winter music is still included');
 }
-console.log('Family Helper checks passed: syntax, navigation, labels, progression and no winter music.');
+console.log('Family Helper checks passed: syntax, navigation, task filters, recurrence, subtasks, progression and no winter music.');
