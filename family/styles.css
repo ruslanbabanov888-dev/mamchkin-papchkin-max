@@ -216,3 +216,72 @@ body:has(.landing) .page{max-width:none;padding:0;overflow:hidden}
  .shopping-row{gap:7px}
  .shopping-repeat{font-size:9px;padding:6px 7px}
 }
+
+/* Новый главный экран «Наш маленький мир» по утверждённому макету */
+body:has(.world-home){background:#edf8f4}
+body:has(.world-home) .sidebar,body:has(.world-home) .topbar{display:none}
+body:has(.world-home) .main{margin-left:0;background:transparent}
+body:has(.world-home) .page{max-width:760px;padding:0 16px 34px}
+body:has(.world-home) .bottom-nav{display:none}
+.world-home{max-width:700px;margin:0 auto;padding:18px 0 30px;color:#24545b}
+.world-topline{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;margin:0 0 17px}
+.world-family-pill{display:flex;align-items:center;gap:9px;padding:9px 14px;border-radius:28px;background:#fff;color:#24545b;text-decoration:none;box-shadow:0 4px 16px #2b756512}
+.family-dots{display:flex;align-items:center;padding-left:1px}
+.family-dots i{width:24px;height:24px;border-radius:50%;border:2px solid #fff;margin-left:-6px;background:#269f91}
+.family-dots i:first-child{margin-left:0;background:#269f91}.family-dots i:nth-child(2){background:#f2b83f}.family-dots i:nth-child(3){background:#ef8c78}
+.world-family-pill b,.world-brand b{font-size:14px;white-space:nowrap}
+.world-brand{display:flex;align-items:center;justify-content:center;gap:9px;min-width:0}
+.world-brand-mark{font-size:28px;color:#279b8e}
+.world-settings{width:43px;height:43px;border-radius:50%;display:grid;place-items:center;background:#f3ba3e;color:#fff;text-decoration:none;font-size:21px}
+.world-level{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:14px;margin:0 0 17px}
+.world-level-caption{display:flex;flex-direction:column;gap:3px;white-space:nowrap}
+.world-level-caption b{font-size:13px}.world-level-caption span{font-size:10px;color:#73958e}
+.world-level-track{height:10px;border-radius:20px;background:#d6eae4;overflow:hidden}
+.world-level-track span{display:block;height:100%;border-radius:20px;background:#279e91;transition:width .25s}
+.world-map{position:relative;min-height:640px;aspect-ratio: .88/1;border-radius:26px;overflow:hidden;background:#b8d9cb url('./assets/family-world-map.svg') center/cover no-repeat;box-shadow:0 12px 30px #24594a20}
+.world-map:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#ffffff0a 50%,#173d2b12);pointer-events:none}
+.world-map-title{position:absolute;left:16px;top:15px;z-index:1;padding:8px 12px;border-radius:20px;background:#ffffffdf;color:#32666a;font-size:11px;font-weight:750}
+.world-pin{position:absolute;z-index:2;display:flex;align-items:center;gap:8px;text-decoration:none;color:#285d62;font-size:13px;font-weight:750}
+.world-pin i{display:block;width:52px;height:52px;flex:0 0 52px;border-radius:50%;background:#4b91c6;border:3px solid #ffffff80;box-shadow:0 4px 12px #224d5030;transition:transform .15s}
+.world-pin span{display:block;padding:10px 14px;border-radius:18px;background:#fffffff2;box-shadow:0 4px 14px #214e4c20;line-height:1.2}
+.world-pin:active i{transform:scale(.92)}
+.pin-adventures{top:18%;right:7%}.pin-adventures i{background:#4b91c6}
+.pin-child{top:43%;right:12%}.pin-child i{background:#ed8e77}
+.pin-mail{top:53%;left:5%}.pin-mail i{background:#8c78d8}
+.pin-quest{top:73%;left:38%}.pin-quest i{background:#f2b63f}
+.pin-shopping{bottom:5%;left:6%}.pin-shopping i{background:#279e91}
+.world-today{margin:18px 0 14px;padding:18px;border-radius:25px;background:#fff;box-shadow:0 8px 24px #285b4a0d}
+.world-section-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.world-section-heading h2{margin:0;color:#285d62;font-size:19px;letter-spacing:-.3px}
+.world-section-heading small{display:block;margin-top:4px;color:#8aa49e;font-size:10px}
+.world-add{width:43px;height:43px;display:grid;place-items:center;border-radius:50%;background:#279e91;color:#fff;text-decoration:none;font-size:27px;line-height:1}
+.world-today-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.world-today-card{display:flex;flex-direction:column;gap:5px;min-height:112px;padding:13px 11px;border-radius:20px;text-decoration:none;color:#2e6466;overflow:hidden}
+.world-today-card b{font-size:13px;margin-bottom:2px}
+.world-today-card span{font-size:11px;line-height:1.3;color:#668b88;overflow-wrap:anywhere}
+.world-tasks{background:#dceef9}.world-shopping{background:#dcf3eb}.world-notes{background:#fae9dc}
+.world-today-card .world-empty{opacity:.7}
+.world-game{display:flex;align-items:center;gap:13px;padding:13px 15px;border-radius:24px;background:#fff;color:#285d62;text-decoration:none;box-shadow:0 8px 24px #285b4a0d}
+.world-lions{width:76px;height:70px;display:grid;place-items:center;border-radius:18px;background:#fff5e8;font-size:42px}
+.world-game-copy{display:flex;flex:1;min-width:0;flex-direction:column;gap:5px}
+.world-game-copy b{font-size:15px}.world-game-copy small{font-size:10px;color:#8aa49e}
+.world-play{display:inline-flex;align-items:center;justify-content:center;min-width:112px;min-height:48px;padding:0 18px;border-radius:28px;background:#279e91;color:#fff;font-size:15px;font-weight:750}
+.world-home-foot{text-align:center;color:#89a59d;font-size:10px;margin:15px 0 0}
+@media(max-width:520px){
+ body:has(.world-home) .page{padding:0 14px 25px}
+ .world-home{padding-top:13px}
+ .world-topline{gap:7px}.world-family-pill{padding:8px 10px;gap:6px}.family-dots i{width:21px;height:21px}
+ .world-family-pill b,.world-brand b{font-size:11px}.world-brand{gap:5px}.world-brand-mark{font-size:22px}
+ .world-settings{width:39px;height:39px}
+ .world-level{gap:10px}.world-level-caption b{font-size:12px}
+ .world-map{min-height:560px;border-radius:23px;aspect-ratio:.86/1}
+ .world-pin{gap:5px;font-size:11px}.world-pin i{width:43px;height:43px;flex-basis:43px}
+ .world-pin span{padding:8px 10px;border-radius:15px}
+ .world-today{padding:15px 13px;border-radius:22px}
+ .world-section-heading h2{font-size:16px}.world-today-grid{gap:8px}
+ .world-today-card{min-height:104px;padding:11px 9px;border-radius:17px}
+ .world-today-card b{font-size:11px}.world-today-card span{font-size:10px}
+ .world-game{gap:9px;padding:11px}.world-lions{width:58px;height:58px;font-size:34px}
+ .world-game-copy b{font-size:12px}.world-game-copy small{font-size:9px}
+ .world-play{min-width:88px;min-height:43px;font-size:13px;padding:0 12px}
+}
