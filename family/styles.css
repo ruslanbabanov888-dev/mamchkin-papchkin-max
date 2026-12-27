@@ -293,3 +293,25 @@ body:has(.world-home){overflow-x:hidden}
 body:has(.world-home) .page{width:100%;min-width:0;max-width:760px;margin-left:auto;margin-right:auto}
 body:has(.world-home) .world-home{width:100%;min-width:0}
 body:has(.world-home) .world-map{width:100%;max-width:100%}
+
+/* Ежедневные чек-листы на главном экране */
+.day-board{margin-top:14px;padding:17px;border-radius:22px;background:#fff;box-shadow:0 8px 24px #285b4a0d}
+.day-board-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.day-board-heading h3{margin:0;color:#285d62;font-size:17px}.day-board-heading p{margin:4px 0 0;color:#8aa49e;font-size:11px}
+.day-progress{padding:7px 11px;border-radius:18px;background:#e2f4ed;color:#278b71;font-size:11px;font-weight:750;white-space:nowrap}
+.day-list-section{padding:13px 0;border-top:1px solid #edf2ef}
+.day-list-title{display:flex;align-items:center;justify-content:space-between;margin-bottom:9px;color:#285d62}
+.day-list-title b{font-size:14px}.day-list-title span{font-size:11px;color:#8aa49e}
+.day-item{display:grid;grid-template-columns:30px 1fr auto;align-items:center;gap:9px;padding:10px 11px;margin:7px 0;border-radius:13px;font-size:13px;transition:background .15s}
+.day-item-open{background:#fff0ee;border:1px solid #f6d2cc;color:#a94e46}
+.day-item-done{background:#e8f6ed;border:1px solid #ccebd8;color:#347e5a}
+.day-item-check{width:26px;height:26px;border:2px solid #e58b7e;border-radius:8px;background:#fff;color:#fff;font-weight:800;display:grid;place-items:center;padding:0}
+.day-item-done .day-item-check{border-color:#55ae7d;background:#55ae7d;color:#fff}
+.day-item>span{min-width:0;overflow-wrap:anywhere;font-weight:650}
+.day-item small{font-size:10px;white-space:nowrap;opacity:.8}
+.day-empty{margin:8px 0;color:#91a7a0;font-size:12px}
+.day-add-link{display:inline-block;margin:5px 0 0 40px;color:#27998d;text-decoration:none;font-size:12px;font-weight:700}
+.day-board-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:12px;border-top:1px solid #edf2ef}
+.day-board-footer span{font-size:10px;line-height:1.4;color:#8aa49e}
+.day-board-footer button{border:0;border-radius:18px;padding:10px 13px;background:#279e91;color:white;font-size:11px;font-weight:700;white-space:nowrap}
+@media(max-width:520px){.day-board{padding:14px 12px}.day-item{grid-template-columns:29px 1fr;gap:8px}.day-item small{grid-column:2}.day-board-footer{align-items:flex-start;flex-direction:column}.day-board-footer button{align-self:flex-end}}
