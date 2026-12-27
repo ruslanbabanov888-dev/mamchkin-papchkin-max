@@ -315,3 +315,13 @@ body:has(.world-home) .world-map{width:100%;max-width:100%}
 .day-board-footer span{font-size:10px;line-height:1.4;color:#8aa49e}
 .day-board-footer button{border:0;border-radius:18px;padding:10px 13px;background:#279e91;color:white;font-size:11px;font-weight:700;white-space:nowrap}
 @media(max-width:520px){.day-board{padding:14px 12px}.day-item{grid-template-columns:29px 1fr;gap:8px}.day-item small{grid-column:2}.day-board-footer{align-items:flex-start;flex-direction:column}.day-board-footer button{align-self:flex-end}}
+
+/* Быстрое добавление конкретного товара прямо на главном экране */
+.home-shopping-form{display:flex;gap:8px;margin:10px 0 3px;padding:5px;border:1px solid #dcece6;border-radius:14px;background:#f8fcfa}
+.home-shopping-form input{flex:1;min-width:0;border:0;outline:0;background:transparent;padding:9px 8px;color:#294f52;font:inherit;font-size:13px}
+.home-shopping-form input::placeholder{color:#91aaa2}
+.home-shopping-form button{width:38px;height:38px;flex:0 0 38px;border:0;border-radius:11px;background:#299d90;color:#fff;font-size:23px;line-height:1}
+.home-shopping-hint{margin:2px 4px 8px;color:#8da69e;font-size:10px}
+.day-item{cursor:default}
+.day-item-check{cursor:pointer;transition:transform .12s,background .12s}
+.day-item-check:active{transform:scale(.92)}
