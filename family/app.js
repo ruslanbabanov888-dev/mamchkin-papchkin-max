@@ -159,13 +159,26 @@ function home(){
  const date=new Date(),label=date.toLocaleDateString("ru-RU",{weekday:"long",day:"numeric",month:"long"});
  const taskCount=tasks.filter(t=>!!t.date&&t.date<=today&&t.status!=="done").length;
  const shoppingCount=shoppingItems.filter(x=>!x.done).length;
- const eventCount=events.filter(e=>e.date===today).length;
- return heading("Квест дня",label,"НАШ МАЛЕНЬКИЙ МИР")
- +'<div class="grid quest-grid">'
- +'<a class="stat quest-tile" href="#tasks" data-id="tasks"><span class="quest-icon">✓</span><span class="stat-top">Задачи</span><strong>'+taskCount+'</strong><small>На сегодня</small></a>'
- +'<a class="stat quest-tile" href="#shopping" data-id="shopping"><span class="quest-icon">▤</span><span class="stat-top">Покупки</span><strong>'+shoppingCount+'</strong><small>В списке</small></a>'
- +'<a class="stat quest-tile" href="#calendar" data-id="calendar"><span class="quest-icon">◷</span><span class="stat-top">События</span><strong>'+eventCount+'</strong><small>На сегодня</small></a>'
- +'</div>';
+ const noteCount=notes.length;
+ const todayTasks=tasks.filter(t=>t.status!=="done"&&(!t.date||t.date<=today)).slice(0,2);
+ const todayShopping=shoppingItems.filter(x=>!x.done).slice(0,2);
+ const todayNotes=notes.slice(-2).reverse();
+ const miniCard=(title,items,href,kind)=>'<a class="world-today-card '+kind+'" href="#'+href+'" data-id="'+href+'"><b>'+title+'</b>'+(items.length?items.map(x=>'<span>'+escapeHtml(x)+'</span>').join(""):'<span class="world-empty">Пока пусто</span>')+'</a>';
+ return '<section class="world-home">'
+ +'<header class="world-topline"><a class="world-family-pill" href="#profile" data-id="profile"><span class="family-dots"><i></i><i></i><i></i></span><b>Семья</b></a><div class="world-brand"><span class="world-brand-mark">◆</span><b>Наш маленький мир</b></div><a class="world-settings" href="#profile" data-id="profile" aria-label="Настройки семьи">⚙</a></header>'
+ +'<section class="world-level"><div class="world-level-caption"><b>Уровень семьи '+(familyLevelSteps.indexOf(currentFamilyLevel())+1)+'</b><span>'+familyXp+' XP</span></div><div class="world-level-track"><span style="width:'+Math.max(3,Math.min(100,Math.round((familyXp-currentFamilyLevel().min)/Math.max(1,currentFamilyLevel().next-currentFamilyLevel().min)*100)))+'%"></span></div></section>'
+ +'<section class="world-map" aria-label="Карта нашего маленького мира"><div class="world-map-title">Наш семейный дом</div>'
+ +'<a class="world-pin pin-adventures" href="#notes" data-id="notes"><i></i><span>Летопись<br>приключений</span></a>'
+ +'<a class="world-pin pin-child" href="#children" data-id="children"><i></i><span>Книга взросления</span></a>'
+ +'<a class="world-pin pin-mail" href="#chat" data-id="chat"><i></i><span>Семейная почта</span></a>'
+ +'<a class="world-pin pin-quest" href="#tasks" data-id="tasks"><i></i><span>Квест дня</span></a>'
+ +'<a class="world-pin pin-shopping" href="#shopping" data-id="shopping"><i></i><span>Сбор припасов</span></a>'
+ +'</section>'
+ +'<section class="world-today"><div class="world-section-heading"><div><h2>Сегодня в нашем мире</h2><small>'+escapeHtml(label)+'</small></div><a href="#tasks" data-id="tasks" class="world-add" aria-label="Добавить задачу">＋</a></div>'
+ +'<div class="world-today-grid">'+miniCard('Задачи',todayTasks.map(x=>x.title), 'tasks','world-tasks')+miniCard('Покупки',todayShopping.map(x=>x.title),'shopping','world-shopping')+miniCard('Заметки',todayNotes.map(x=>x.title),'notes','world-notes')+'</div></section>'
+ +'<a class="world-game" href="#game" data-id="game"><span class="world-lions">🦁</span><span class="world-game-copy"><b>Мамчкин &amp; Папчкин</b><small>Немного семейного веселья</small></span><span class="world-play">Играть</span></a>'
+ +'<p class="world-home-foot">Маленькие шаги каждый день — большая история семьи.</p>'
+ +'</section>';
 }
 function card(m){return '<a class="module-card" href="#'+m[0]+'" data-id="'+m[0]+'"><span class="quick-icon">'+m[2]+'</span><b>'+m[1]+'</b><p>'+m[3]+'</p></a>'}
 function taskPage(){
