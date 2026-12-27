@@ -285,3 +285,11 @@ body:has(.world-home) .bottom-nav{display:none}
  .world-game-copy b{font-size:12px}.world-game-copy small{font-size:9px}
  .world-play{min-width:88px;min-height:43px;font-size:13px;padding:0 12px}
 }
+
+/* Исправление ширины тестового главного экрана на мобильных WebView */
+html,body{width:100%;min-width:0;max-width:100%;margin:0}
+body:has(.world-home),body:has(.world-home) .app-shell,body:has(.world-home) .main{width:100%;max-width:100%;min-width:0}
+body:has(.world-home){overflow-x:hidden}
+body:has(.world-home) .page{width:100%;min-width:0;max-width:760px;margin-left:auto;margin-right:auto}
+body:has(.world-home) .world-home{width:100%;min-width:0}
+body:has(.world-home) .world-map{width:100%;max-width:100%}
