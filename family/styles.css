@@ -495,3 +495,24 @@ body:has(.new-home-image) .main{background:#f4f6f9}
 
 /* The approved image home replaces the legacy website shell */
 .main{margin-left:0!important;min-width:0}
+
+
+/* Task detail and daily status polish */
+.task-options-grid textarea{width:100%;min-height:64px;resize:vertical;border:1px solid var(--line);border-radius:9px;padding:9px 11px;background:#fff;color:var(--ink);font:inherit;font-size:12px}
+.home-live-tasks .home-live-row.home-task-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:12px 11px;margin:7px 0;border:1px solid #e8edf1;border-radius:12px;cursor:pointer;min-height:48px}
+.home-live-tasks .home-task-row.home-task-pending{background:#fff4c9;border-color:#f0d978}
+.home-live-tasks .home-task-row.home-task-done{background:#e2f3e8;border-color:#a9d8b8}
+.home-live-tasks .home-task-row.home-task-overdue{background:#ffe5e3;border-color:#efaaa5}
+.home-live-tasks .home-task-row>i{width:10px;height:10px;border-radius:50%;background:#d7a928;flex:0 0 10px}
+.home-live-tasks .home-task-row.home-task-done>i{background:#399b62}
+.home-live-tasks .home-task-row.home-task-overdue>i{background:#d94b45}
+.home-task-title{font-size:16px!important;font-weight:700;line-height:1.35;color:#26364b;flex:1;min-width:0}
+.home-task-chevron{font-size:17px;color:#718397}
+.home-task-details{flex:0 0 100%;padding:8px 2px 2px 20px;cursor:default}
+.home-task-details p{margin:0 0 9px;color:#40566b;font-size:13px;line-height:1.45}
+.home-task-details .home-task-no-description{color:#8793a3;font-style:italic}
+.home-task-details>div{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.home-task-details>div span{font-size:11px;color:#53697c;background:#ffffffa8;border:1px solid #dce5eb;border-radius:7px;padding:4px 7px}
+.home-task-complete{border:0;border-radius:9px;background:#477b9e;color:#fff;padding:9px 15px;font-size:12px;font-weight:700;cursor:pointer}
+.home-task-complete:disabled{background:#65a77b;cursor:default}
+@media(max-width:480px){.home-task-title{font-size:15px!important}.home-live-tasks .home-task-row{padding:11px 9px}}
