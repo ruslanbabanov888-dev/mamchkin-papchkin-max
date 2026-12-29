@@ -452,3 +452,23 @@ body:has(.new-home) .bottom-nav .nav-icon{font-size:23px;line-height:1}
  .home-today-row{font-size:12px;min-height:23px}
  .home-today-title>span{font-size:10px}
 }
+
+/* Approved image-backed family home */
+.new-home-image{position:relative;width:100%;max-width:864px;margin:0 auto;overflow:hidden;background:#f4f6f9;line-height:0}
+.home-screen-art{display:block;width:100%;height:auto;user-select:none;-webkit-user-drag:none}
+.home-hotspot{position:absolute;z-index:5;display:block;padding:0;border:0;background:transparent;cursor:pointer;text-decoration:none}
+.home-hotspot:focus-visible{outline:3px solid #168fbd;outline-offset:-3px;border-radius:12px}
+.home-hotspot-game{left:4.2%;top:2.1%;width:91.5%;height:15.7%}
+.home-hotspot-tasks{left:4.2%;top:18.7%;width:21.8%;height:5.8%}
+.home-hotspot-shopping{left:27.5%;top:18.7%;width:21.8%;height:5.8%}
+.home-hotspot-notes{left:50.8%;top:18.7%;width:21.8%;height:5.8%}
+.home-hotspot-diary{left:74.1%;top:18.7%;width:21.8%;height:5.8%}
+.home-level-glow{position:absolute;z-index:3;width:4.2%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);background:#22c9a0a8;box-shadow:0 0 0 7px #20c9a044,0 0 24px 12px #20c9a099;pointer-events:none}
+.home-hotspot-home{left:3%;top:94%;width:18%;height:5.5%}
+.home-hotspot-back{left:22%;top:94%;width:18%;height:5.5%}
+.home-hotspot-forward{left:41%;top:94%;width:18%;height:5.5%}
+.home-hotspot-knowledge{left:60%;top:94%;width:18%;height:5.5%}
+.home-hotspot-settings{left:79%;top:94%;width:18%;height:5.5%}
+body:has(.new-home-image) .bottom-nav{display:none}
+body:has(.new-home-image) .page{padding:0 0 12px}
+body:has(.new-home-image) .main{background:#f4f6f9}
