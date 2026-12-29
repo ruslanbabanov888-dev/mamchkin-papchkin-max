@@ -66,7 +66,7 @@ function saveTasks(){
  try{localStorage.setItem(TASKS_STORAGE_KEY,JSON.stringify(tasks));return true}
  catch(error){console.warn("Не удалось сохранить задачи на устройстве",error);return false}
 }
-let taskFilter="today",editingTaskId=null,handoffTaskId=null;
+let taskFilter="today",editingTaskId=null,handoffTaskId=null,homeExpandedTaskId=null;
 let events=[{title:"Прогулка всей семьёй",date:today,time:"12:00"},{title:"Семейное планирование",date:new Date(Date.now()+86400000).toISOString().slice(0,10),time:"10:00"}];
 let diaryEntries=[{title:"Первый снег",date:today,body:"Сегодня заметили первый снег за окном.",category:"Наблюдение"}];
 const SHOPPING_STORAGE_KEY="mp-family-shopping-v2";
@@ -136,10 +136,11 @@ function rolloverFamilyDay(){
  try{
   const previous=localStorage.getItem(DAY_BOARD_KEY);
   if(previous===today)return;
+  tasks=tasks.filter(task=>task.status!=="done");
   tasks.forEach(task=>{
-   if(task.status==="done")task.dayBoardArchived=true;else task.dayBoardArchived=false;
-   if(task.status!=="done"&&task.date&&task.date<today){
-    task.date=today;
+   task.dayBoardArchived=false;
+   if(task.date&&task.date<today){
+    task.date=today;task.time="";task.carriedOver=true;
     if(Array.isArray(task.history))task.history.push({at:new Date().toLocaleString("ru-RU"),text:"Перенесена на новый день автоматически"});
    }
   });
@@ -150,7 +151,8 @@ function rolloverFamilyDay(){
 }
 rolloverFamilyDay();
 function startNewFamilyDay(){
- tasks.forEach(task=>{if(task.status==="done")task.dayBoardArchived=true;else{task.dayBoardArchived=false;task.date=today;task.time="";}});
+ tasks=tasks.filter(task=>task.status!=="done");
+ tasks.forEach(task=>{task.dayBoardArchived=false;task.date=today;task.time="";task.carriedOver=true;});
  shoppingItems.forEach(item=>{item.dayBoardArchived=!!item.done});
  saveTasks();saveShoppingItems();
  try{localStorage.setItem(DAY_BOARD_KEY,today)}catch(error){}
@@ -165,7 +167,7 @@ let reminders=[];
 const icons=Object.fromEntries(modules.map(m=>[m[0],m[2]]));
 function renderNav(){bottom.innerHTML='<a href="#home" data-id="home" class="'+(current==="home"?"active":"")+'"><span class="nav-icon">⌂</span><span>Главная</span></a><button type="button" data-nav-action="back"><span class="nav-icon">←</span><span>Назад</span></button><button type="button" data-nav-action="forward"><span class="nav-icon">→</span><span>Вперёд</span></button><a href="#knowledge" data-id="knowledge"><span class="nav-icon">▤</span><span>База знаний</span></a><a href="#profile" data-id="profile"><span class="nav-icon">⚙</span><span>Настройки</span></a>'}
 function heading(title,sub,eyebrow="СЕМЕЙНОЕ ПРОСТРАНСТВО"){return '<div class="page-heading"><div class="page-heading-copy"><div class="eyebrow">'+eyebrow+'</div><h1>'+title+'</h1><p class="subheading">'+sub+'</p></div><div class="page-heading-actions">'+(current!=="home"?'<a class="page-home-button" href="#home" data-id="home"><span aria-hidden="true">⌂</span> Домой</a>':'')+'<div class="date-pill">Демонстрационный режим</div></div></div>'}
-function normalizeTask(t){t.date=t.date||t.dueDate||"";t.time=t.time||t.dueTime||"";t.priority=t.priority||"none";t.category=t.category||"Общее";t.recurrence=["daily","weekly","monthly"].includes(t.recurrence)?t.recurrence:"none";t.history=Array.isArray(t.history)?t.history:[];t.subtasks=Array.isArray(t.subtasks)?t.subtasks.filter(s=>s&&typeof s.title==="string").map(s=>({id:s.id||Date.now()+Math.floor(Math.random()*100000),title:s.title,done:!!s.done})):[];t.status=t.status==="done"||t.isCompleted?"done":"open";return t}
+function normalizeTask(t){t.date=t.date||t.dueDate||"";t.time=t.time||t.dueTime||"";t.priority=t.priority||"none";t.category=t.category||"Общее";t.recurrence=["daily","weekly","monthly"].includes(t.recurrence)?t.recurrence:"none";t.history=Array.isArray(t.history)?t.history:[];t.subtasks=Array.isArray(t.subtasks)?t.subtasks.filter(s=>s&&typeof s.title==="string").map(s=>({id:s.id||Date.now()+Math.floor(Math.random()*100000),title:s.title,done:!!s.done})):[];t.status=t.status==="done"||t.isCompleted?"done":"open";t.shortDescription=typeof t.shortDescription==="string"?t.shortDescription:"";t.carriedOver=!!t.carriedOver;return t}
 function nextTaskDate(date,recurrence){if(!date||recurrence==="none")return "";const [year,month,day]=date.split("-").map(Number);const d=new Date(Date.UTC(year,month-1,day));if(recurrence==="daily")d.setUTCDate(d.getUTCDate()+1);else if(recurrence==="weekly")d.setUTCDate(d.getUTCDate()+7);else if(recurrence==="monthly"){const nextMonth=d.getUTCMonth()+1;d.setUTCDate(1);d.setUTCMonth(nextMonth);const lastDay=new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+1,0)).getUTCDate();d.setUTCDate(Math.min(day,lastDay))}return d.toISOString().slice(0,10)}
 function recurrenceLabel(value){return ({daily:"Каждый день",weekly:"Каждую неделю",monthly:"Каждый месяц"})[value]||""}
 function taskStatusLabel(t){return t.status==="done"?"Выполнена":"Активна"}
