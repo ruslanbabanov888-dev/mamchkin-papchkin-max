@@ -657,3 +657,17 @@ body:has(.new-home-image) .main{background:#f4f6f9}
   .home-live-row{min-height:24px;padding:4px 0}
   .home-live-tasks .home-live-row.home-task-row{padding:7px 8px}
 }
+
+
+/* Remove exposed blue image strips around the expanding daily lists */
+.home-live-today{
+  left:0;
+  right:0;
+  padding-left:4.3%;
+  padding-right:4.3%;
+  background:#f4f6f9;
+}
+.new-home-image{background:#f4f6f9}
+@media(max-width:520px){
+  .home-live-today{padding-left:4.3%;padding-right:4.3%}
+}
