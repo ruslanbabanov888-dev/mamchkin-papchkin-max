@@ -774,3 +774,26 @@ body:has(.new-home-image) .page{padding:0 0 calc(76px + env(safe-area-inset-bott
 .note-list-toggle{display:flex;width:100%;min-height:44px;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border:0;background:transparent;color:#26364b;text-align:left;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
 .note-list-details{padding:0 12px 12px}
 @media(max-width:520px){.home-live-notes .home-live-row.home-note-row{padding:6px 7px;min-height:30px}.home-note-details p,.note-list-details p{font-size:12px}}
+
+
+/* Главная: блок «Сегодня» участвует в высоте страницы и прокручивается вместе с ней.
+   Арт имеет пропорции 1080×1920; 116.8% ширины = прежняя позиция 65.7% высоты картинки. */
+body:has(.new-home-image) .new-home-image{display:grid;overflow:visible}
+body:has(.new-home-image) .home-screen-art{grid-area:1/1}
+body:has(.new-home-image) .home-live-today{
+  position:relative;
+  grid-area:1/1;
+  align-self:start;
+  top:auto;
+  left:auto;
+  right:auto;
+  width:auto;
+  height:auto;
+  min-height:0;
+  margin:116.8% 4.3% 0;
+  padding:0 0 14px;
+  overflow:visible;
+  z-index:4;
+}
+body:has(.new-home-image) .home-live-card{overflow:visible}
+body:has(.new-home-image) .page{padding-bottom:calc(82px + env(safe-area-inset-bottom))}
