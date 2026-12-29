@@ -20,7 +20,7 @@ chat:["Закрытые семейные чаты","Общение доступ�
 game:["Мамчкин & Папчкин","Игра остаётся отдельным продуктом и не смешивается с данными Семейного помощника.","Отдельный игровой продукт","Собственные правила и данные","Переход будет подключён отдельно","Изменения игры не входят в этот модуль"],
 profile:["Профиль участника","Настройки участника и семейного пространства.","Имя и роль участника","Уведомления","Настройки приватности","Управление семейным пространством"]
 };
-const nav=document.getElementById("side-nav"),bottom=document.getElementById("bottom-nav"),page=document.getElementById("page");
+const bottom=document.getElementById("bottom-nav"),page=document.getElementById("page");
 const familyLevelSteps=[
  {name:"Первые шаги",min:0,next:50,chapter:"Рождение маленького мира"},
  {name:"Наша маленькая команда",min:50,next:120,chapter:"Рождение маленького мира"},
@@ -163,7 +163,6 @@ let recipeSuggestions=[];
 let chatMessages=[{author:"Родитель",body:"Давайте вечером обсудим планы на выходные.",time:"09:15"}];
 let reminders=[];
 const icons=Object.fromEntries(modules.map(m=>[m[0],m[2]]));
-function link(m){return '<a href="#'+m[0]+'" data-id="'+m[0]+'" class="'+(current===m[0]?'active':'')+'"><span class="nav-icon">'+m[2]+'</span><span>'+m[1]+'</span></a>'}
 function renderNav(){bottom.innerHTML='<a href="#home" data-id="home" class="'+(current==="home"?"active":"")+'"><span class="nav-icon">⌂</span><span>Главная</span></a><button type="button" data-nav-action="back"><span class="nav-icon">←</span><span>Назад</span></button><button type="button" data-nav-action="forward"><span class="nav-icon">→</span><span>Вперёд</span></button><a href="#knowledge" data-id="knowledge"><span class="nav-icon">▤</span><span>База знаний</span></a><a href="#profile" data-id="profile"><span class="nav-icon">⚙</span><span>Настройки</span></a>'}
 function heading(title,sub,eyebrow="СЕМЕЙНОЕ ПРОСТРАНСТВО"){return '<div class="page-heading"><div class="page-heading-copy"><div class="eyebrow">'+eyebrow+'</div><h1>'+title+'</h1><p class="subheading">'+sub+'</p></div><div class="page-heading-actions">'+(current!=="home"?'<a class="page-home-button" href="#home" data-id="home"><span aria-hidden="true">⌂</span> Домой</a>':'')+'<div class="date-pill">Демонстрационный режим</div></div></div>'}
 function normalizeTask(t){t.date=t.date||t.dueDate||"";t.time=t.time||t.dueTime||"";t.priority=t.priority||"none";t.category=t.category||"Общее";t.recurrence=["daily","weekly","monthly"].includes(t.recurrence)?t.recurrence:"none";t.history=Array.isArray(t.history)?t.history:[];t.subtasks=Array.isArray(t.subtasks)?t.subtasks.filter(s=>s&&typeof s.title==="string").map(s=>({id:s.id||Date.now()+Math.floor(Math.random()*100000),title:s.title,done:!!s.done})):[];t.status=t.status==="done"||t.isCompleted?"done":"open";return t}
