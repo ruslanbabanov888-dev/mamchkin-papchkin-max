@@ -209,11 +209,11 @@ function home(){
  +'<a class="home-hotspot home-hotspot-tasks" href="#tasks" data-id="tasks" aria-label="Задачи"></a><a class="home-hotspot home-hotspot-shopping" href="#shopping" data-id="shopping" aria-label="Покупки"></a><a class="home-hotspot home-hotspot-notes" href="#notes" data-id="notes" aria-label="Заметки"></a><a class="home-hotspot home-hotspot-diary" href="#diary" data-id="diary" aria-label="Дневник малыша"></a>'
  +'<span class="home-level-glow" style="left:'+pin.x+'%;top:'+pin.y+'%"></span>'
  +'<section class="home-live-meta"><b>Вместе мы можем больше!</b><div><span>'+xp+' из 50 баллов до следующего уровня</span><span>Этап '+(levelIndex+1)+' из 5</span></div><i><span style="width:'+progress+'%"></span></i></section>'
+ +'</section>'
  +'<section class="home-live-today"><div class="home-live-heading"><b>Сегодня</b><span>'+escapeHtml(dateLabel)+'</span></div>'
  +'<article class="home-live-card home-live-tasks"><header><b>Задачи</b><span>'+taskDone+' из '+visibleTasks.length+' выполнено</span></header>'+rows(visibleTasks,t=>t.status==="done")+'</article>'
  +'<article class="home-live-card home-live-shopping"><header><b>Покупки</b><span>'+shoppingDone+' из '+visibleShopping.length+' куплено</span></header>'+rows(visibleShopping,x=>x.done)+'</article>'
- +'<article class="home-live-card home-live-notes"><header><b>Заметки</b><span>'+notes.length+' заметки</span></header>'+rows(visibleNotes,()=>false)+'</article></section>'
- +'</section>';
+ +'<article class="home-live-card home-live-notes"><header><b>Заметки</b><span>'+notes.length+' заметки</span></header>'+rows(visibleNotes,()=>false)+'</article></section>';
 }
 function card(m){return '<a class="module-card" href="#'+m[0]+'" data-id="'+m[0]+'"><span class="quick-icon">'+m[2]+'</span><b>'+m[1]+'</b><p>'+m[3]+'</p></a>'}
 function taskPage(){
