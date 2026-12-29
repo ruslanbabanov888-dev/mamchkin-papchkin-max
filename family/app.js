@@ -184,7 +184,7 @@ let homeTab="tasks";
 function home(){
  const pins=[{x:11,y:55.2},{x:49.5,y:50.8},{x:51.4,y:46.4},{x:36.8,y:38.5},{x:83.6,y:29.9}];
  const levelIndex=Math.min(4,Math.floor(Math.max(0,familyXp)/50)),pin=pins[levelIndex];
- return '<section class="new-home-image"><img class="home-screen-art" src="./assets/home-screen.png." alt="Главная страница Мамчкин и Папчкин">'
+ return '<section class="new-home-image"><img class="home-screen-art" src="./assets/home-screen.png" alt="Главная страница Мамчкин и Папчкин">'
  +'<a class="home-hotspot home-hotspot-game" href="../?play=1" aria-label="Открыть игру"></a>'
  +'<a class="home-hotspot home-hotspot-tasks" href="#tasks" data-id="tasks" aria-label="Задачи"></a>'
  +'<a class="home-hotspot home-hotspot-shopping" href="#shopping" data-id="shopping" aria-label="Покупки"></a>'
