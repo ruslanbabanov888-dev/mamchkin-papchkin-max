@@ -681,3 +681,14 @@ body:has(.new-home-image) .bottom-nav a,body:has(.new-home-image) .bottom-nav bu
 body:has(.new-home-image) .bottom-nav a.active{color:#26364b;font-weight:750}
 body:has(.new-home-image) .bottom-nav .nav-icon{font-size:23px;line-height:1}
 body:has(.new-home-image) .page{padding:0 0 calc(76px + env(safe-area-inset-bottom))}
+
+
+/* Подсказка по использованию задач */
+.task-help{position:relative;z-index:12}
+.task-help>summary{list-style:none;display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:8px 13px;border:1px solid #d6e1eb;border-radius:11px;background:#fff;color:#456782;font-size:12px;font-weight:650;cursor:pointer;white-space:nowrap;box-shadow:0 2px 8px #253c5008}
+.task-help>summary::-webkit-details-marker{display:none}
+.task-help[open]>summary{border-color:#9bb4ca;background:#f4f8fb}
+.task-help-content{position:absolute;top:calc(100% + 9px);right:0;width:min( min(420px, calc(100vw - 34px)), 420px);padding:16px 17px;border:1px solid #dce5ed;border-radius:15px;background:#fff;box-shadow:0 12px 32px #253c5024;color:#52677b;font-size:12px;line-height:1.55}
+.task-help-content>b{display:block;margin-bottom:8px;color:#26364b;font-size:14px}
+.task-help-content p{margin:8px 0}
+@media(max-width:520px){.page-heading-actions{align-items:flex-start}.task-help>summary{font-size:11px;padding:8px 10px}.task-help-content{position:fixed;top:auto;left:12px;right:12px;bottom:calc(76px + env(safe-area-inset-bottom));width:auto;max-height:min(65vh,520px);overflow:auto}}
