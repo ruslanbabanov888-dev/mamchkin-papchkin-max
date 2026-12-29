@@ -599,3 +599,61 @@ body:has(.new-home-image) .main{background:#f4f6f9}
   .home-live-tasks .home-live-row.home-task-row{padding:4px 6px;margin:2px 0;min-height:24px}
   .home-live-tasks .home-task-title{font-size:clamp(8px,1.55vw,12px)!important}
 }
+
+
+/* Home task, shopping and notes sections grow with their content */
+.new-home-image{overflow:visible}
+.home-live-today{
+  height:auto;
+  min-height:27.9%;
+  grid-template-rows:auto auto auto auto;
+  grid-auto-rows:auto;
+  gap:10px;
+  overflow:visible;
+  padding-bottom:14px;
+}
+.home-live-card{
+  min-height:0;
+  height:auto;
+  overflow:visible;
+  padding:12px 3.2%;
+}
+.home-live-card header{margin-bottom:8px}
+.home-live-row{
+  min-height:26px;
+  height:auto;
+  white-space:normal;
+  overflow:visible;
+  text-overflow:clip;
+  align-items:flex-start;
+  padding:4px 0;
+}
+.home-live-row>span{
+  white-space:normal;
+  overflow:visible;
+  overflow-wrap:anywhere;
+  text-overflow:clip;
+}
+.home-live-tasks .home-live-row.home-task-row{
+  min-height:36px;
+  height:auto;
+  overflow:visible;
+  padding:8px 9px;
+  margin:4px 0;
+}
+.home-live-tasks .home-task-title{
+  white-space:normal;
+  overflow:visible;
+  overflow-wrap:anywhere;
+  text-overflow:clip;
+  line-height:1.35;
+}
+.home-live-tasks .home-task-details{white-space:normal}
+.home-live-shopping .home-live-row,
+.home-live-notes .home-live-row{line-height:1.35}
+@media(max-width:520px){
+  .home-live-today{gap:8px;padding-bottom:12px}
+  .home-live-card{padding:10px 3%}
+  .home-live-row{min-height:24px;padding:4px 0}
+  .home-live-tasks .home-live-row.home-task-row{padding:7px 8px}
+}
