@@ -692,3 +692,30 @@ body:has(.new-home-image) .page{padding:0 0 calc(76px + env(safe-area-inset-bott
 .task-help-content>b{display:block;margin-bottom:8px;color:#26364b;font-size:14px}
 .task-help-content p{margin:8px 0}
 @media(max-width:520px){.page-heading-actions{align-items:flex-start}.task-help>summary{font-size:11px;padding:8px 10px}.task-help-content{position:fixed;top:auto;left:12px;right:12px;bottom:calc(76px + env(safe-area-inset-bottom));width:auto;max-height:min(65vh,520px);overflow:auto}}
+
+
+/* Покупки: расширенная карточка товара и статусы по логике задач */
+.shopping-edit-form{display:grid;gap:12px}
+.shopping-edit-form>label,.shopping-form-grid>label{display:grid;gap:6px;color:#52677b;font-size:12px;font-weight:650}
+.shopping-edit-form input,.shopping-edit-form select,.shopping-edit-form textarea{width:100%;min-width:0;min-height:42px;padding:10px 11px;border:1px solid #dce5ec;border-radius:10px;background:#fff;color:#30465b;font:inherit;font-size:13px}
+.shopping-edit-form textarea{min-height:64px;resize:vertical}
+.shopping-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.shopping-form-actions{display:flex;flex-wrap:wrap;gap:8px}
+.shopping-row{align-items:flex-start}
+.shopping-row.is-pending{background:#fff4c9;border-color:#f0d978}
+.shopping-row.is-overdue{background:#ffe5e3;border-color:#efaaa5}
+.shopping-row.is-bought{background:#e2f3e8;border-color:#a9d8b8}
+.shopping-row .shopping-item-main{min-width:0;flex:1}
+.shopping-item-main>small{display:block;white-space:normal;line-height:1.4;margin-top:4px}
+.shopping-item-description{margin:5px 0;color:#52677b;font-size:12px;line-height:1.4;overflow-wrap:anywhere}
+.shopping-row-actions{display:flex;align-items:center;gap:4px;flex:0 0 auto}
+.shopping-edit{border:0;background:transparent;color:#456782;font:inherit;font-size:11px;font-weight:700;padding:6px;cursor:pointer}
+.home-shopping-row{display:flex;align-items:center;gap:8px;padding:5px 8px;margin:3px 0;border-radius:8px}
+.home-shopping-row.home-shopping-pending{background:#fff4c9}
+.home-shopping-row.home-shopping-overdue{background:#ffe5e3}
+.home-shopping-row.home-shopping-done{background:#e2f3e8}
+.home-shopping-row>i{width:8px;height:8px;flex:0 0 8px;border-radius:50%;background:#d7a928}
+.home-shopping-row.home-shopping-overdue>i{background:#d94b45}
+.home-shopping-row.home-shopping-done>i{background:#399b62}
+.home-shopping-row>span{min-width:0;overflow-wrap:anywhere}
+@media(max-width:520px){.shopping-form-grid{grid-template-columns:1fr}.shopping-row-actions{gap:0}.shopping-edit{font-size:10px;padding:5px 3px}.shopping-row{gap:7px}}
