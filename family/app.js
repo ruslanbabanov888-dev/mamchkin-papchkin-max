@@ -205,7 +205,7 @@ function home(){
  +'<article class="home-live-card home-live-tasks"><header><b>Задачи</b><span>'+taskDone+' из '+visibleTasks.length+' выполнено</span></header>'+rows(visibleTasks,t=>t.status==="done")+'</article>'
  +'<article class="home-live-card home-live-shopping"><header><b>Покупки</b><span>'+shoppingDone+' из '+visibleShopping.length+' куплено</span></header>'+rows(visibleShopping,x=>x.done)+'</article>'
  +'<article class="home-live-card home-live-notes"><header><b>Заметки</b><span>'+notes.length+' заметки</span></header>'+rows(visibleNotes,()=>false)+'</article></section>'
- +'<a class="home-hotspot home-hotspot-home" href="#home" data-id="home" aria-label="Главная"></a><button class="home-hotspot home-hotspot-back" data-nav-action="back" aria-label="Назад"></button><button class="home-hotspot home-hotspot-forward" data-nav-action="forward" aria-label="Вперёд"></button><a class="home-hotspot home-hotspot-knowledge" href="#knowledge" data-id="knowledge" aria-label="База знаний"></a><a class="home-hotspot home-hotspot-settings" href="#settings" data-id="profile" aria-label="Настройки"></a></section>';
+ </section>';
 }
 function card(m){return '<a class="module-card" href="#'+m[0]+'" data-id="'+m[0]+'"><span class="quick-icon">'+m[2]+'</span><b>'+m[1]+'</b><p>'+m[3]+'</p></a>'}
 function taskPage(){
