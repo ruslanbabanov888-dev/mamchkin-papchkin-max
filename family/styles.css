@@ -818,3 +818,11 @@ body:has(.new-home-image) .home-live-today{
   overflow:visible;
   z-index:4;
 }
+
+
+/* Заметки: фильтры и выбор даты архива */
+.note-filters{display:flex;gap:8px;margin:0 0 12px}
+.note-filters button{min-height:36px;padding:7px 13px;border:1px solid #d5e2ed;border-radius:10px;background:#fff;color:#55718a;font:inherit;font-size:12px;font-weight:650;cursor:pointer}
+.note-filters button.active{border-color:#9bb7cf;background:#eaf2f8;color:#294a65}
+.note-archive-date{display:grid;gap:6px;margin:0 0 12px;color:#60758a;font-size:12px}
+.note-archive-date input{width:100%;min-height:40px;padding:8px 10px;border:1px solid #dce5ec;border-radius:10px;background:#fff;color:#30465b;font:inherit}
