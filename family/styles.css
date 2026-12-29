@@ -797,3 +797,24 @@ body:has(.new-home-image) .home-live-today{
 }
 body:has(.new-home-image) .home-live-card{overflow:visible}
 body:has(.new-home-image) .page{padding-bottom:calc(82px + env(safe-area-inset-bottom))}
+
+
+/* Корректная геометрия главной: не превращаем изображение в grid-ячейку.
+   Список начинается на прежней отметке изображения, но остаётся в потоке
+   и увеличивает высоту страницы. Так верхние hotspot-ссылки не смещаются. */
+body:has(.new-home-image) .new-home-image{display:block}
+body:has(.new-home-image) .home-screen-art{display:block;width:100%;height:auto}
+body:has(.new-home-image) .home-live-today{
+  position:relative;
+  grid-area:auto;
+  top:auto;
+  left:auto;
+  right:auto;
+  width:auto;
+  height:auto;
+  min-height:0;
+  margin:-60.98% 4.3% 0;
+  padding:0 0 14px;
+  overflow:visible;
+  z-index:4;
+}
