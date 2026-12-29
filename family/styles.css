@@ -671,3 +671,5 @@ body:has(.new-home-image) .main{background:#f4f6f9}
 @media(max-width:520px){
   .home-live-today{padding-left:4.3%;padding-right:4.3%}
 }
+
+.task-archive-panel{margin-bottom:14px}.task-archive-date{display:grid;gap:7px;max-width:260px;color:#52677b;font-size:12px;font-weight:600}.task-archive-date input{width:100%;min-height:42px;padding:9px 11px;border:1px solid #dce5ec;border-radius:10px;background:#fff;color:#30465b;font:inherit;font-size:13px}
