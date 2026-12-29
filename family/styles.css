@@ -719,3 +719,14 @@ body:has(.new-home-image) .page{padding:0 0 calc(76px + env(safe-area-inset-bott
 .home-shopping-row.home-shopping-done>i{background:#399b62}
 .home-shopping-row>span{min-width:0;overflow-wrap:anywhere}
 @media(max-width:520px){.shopping-form-grid{grid-template-columns:1fr}.shopping-row-actions{gap:0}.shopping-edit{font-size:10px;padding:5px 3px}.shopping-row{gap:7px}}
+
+
+/* Раскрытие покупок на главной — по тому же принципу, что и задачи */
+.home-shopping-row{position:relative;display:flex;flex-wrap:wrap;align-items:center;cursor:pointer;gap:8px;min-height:34px}
+.home-shopping-title{flex:1;min-width:0;overflow-wrap:anywhere}
+.home-shopping-row.is-expanded{padding:10px 12px;align-items:flex-start}
+.home-shopping-details{flex:0 0 100%;width:100%;padding:5px 0 2px 17px;cursor:default}
+.home-shopping-details>p{margin:2px 0 8px;color:#52677b;font-size:12px;line-height:1.45;overflow-wrap:anywhere}
+.home-shopping-details>div{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:10px}
+.home-shopping-details>div>span{display:inline-block;padding:4px 7px;border-radius:7px;background:rgba(255,255,255,.72);color:#52677b;font-size:10px;line-height:1.35}
+.home-shopping-details .home-task-complete{margin:0}
