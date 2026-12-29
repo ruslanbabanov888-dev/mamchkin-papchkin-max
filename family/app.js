@@ -184,18 +184,22 @@ let homeTab="tasks";
 function home(){
  const pins=[{x:11,y:55.2},{x:49.5,y:50.8},{x:51.4,y:46.4},{x:36.8,y:38.5},{x:83.6,y:29.9}];
  const levelIndex=Math.min(4,Math.floor(Math.max(0,familyXp)/50)),pin=pins[levelIndex];
+ const date=new Date(),dateLabel=date.toLocaleDateString("ru-RU",{weekday:"long",day:"numeric",month:"long"});
+ const visibleTasks=tasks.filter(t=>(t.date===today||(!t.date&&t.status!=="done"))&&!t.dayBoardArchived);
+ const visibleShopping=shoppingItems.filter(x=>!x.dayBoardArchived),visibleNotes=notes.slice(-3).reverse();
+ const taskDone=visibleTasks.filter(t=>t.status==="done").length,shoppingDone=visibleShopping.filter(x=>x.done).length;
+ const rows=(items,done)=>items.length?items.slice(0,3).map(x=>'<div class="home-live-row"><i class="'+(done(x)?"is-done":"")+'"></i><span>'+escapeHtml(x.title)+'</span></div>').join(""):'<div class="home-live-empty">Пока ничего нет</div>';
+ const xp=Math.max(0,familyXp%50),progress=Math.min(100,Math.round(xp/50*100));
  return '<section class="new-home-image"><img class="home-screen-art" src="./assets/home-screen.png" alt="Главная страница Мамчкин и Папчкин">'
  +'<a class="home-hotspot home-hotspot-game" href="../?play=1" aria-label="Открыть игру"></a>'
- +'<a class="home-hotspot home-hotspot-tasks" href="#tasks" data-id="tasks" aria-label="Задачи"></a>'
- +'<a class="home-hotspot home-hotspot-shopping" href="#shopping" data-id="shopping" aria-label="Покупки"></a>'
- +'<a class="home-hotspot home-hotspot-notes" href="#notes" data-id="notes" aria-label="Заметки"></a>'
- +'<a class="home-hotspot home-hotspot-diary" href="#diary" data-id="diary" aria-label="Дневник малыша"></a>'
+ +'<a class="home-hotspot home-hotspot-tasks" href="#tasks" data-id="tasks" aria-label="Задачи"></a><a class="home-hotspot home-hotspot-shopping" href="#shopping" data-id="shopping" aria-label="Покупки"></a><a class="home-hotspot home-hotspot-notes" href="#notes" data-id="notes" aria-label="Заметки"></a><a class="home-hotspot home-hotspot-diary" href="#diary" data-id="diary" aria-label="Дневник малыша"></a>'
  +'<span class="home-level-glow" style="left:'+pin.x+'%;top:'+pin.y+'%"></span>'
- +'<a class="home-hotspot home-hotspot-home" href="#home" data-id="home" aria-label="Главная"></a>'
- +'<button class="home-hotspot home-hotspot-back" data-nav-action="back" aria-label="Назад"></button>'
- +'<button class="home-hotspot home-hotspot-forward" data-nav-action="forward" aria-label="Вперёд"></button>'
- +'<a class="home-hotspot home-hotspot-knowledge" href="#knowledge" data-id="knowledge" aria-label="База знаний"></a>'
- +'<a class="home-hotspot home-hotspot-settings" href="#settings" data-id="settings" aria-label="Настройки"></a></section>';
+ +'<section class="home-live-meta"><b>Вместе мы можем больше!</b><div><span>'+xp+' из 50 баллов до следующего уровня</span><span>Этап '+(levelIndex+1)+' из 5</span></div><i><span style="width:'+progress+'%"></span></i></section>'
+ +'<section class="home-live-today"><div class="home-live-heading"><b>Сегодня</b><span>'+escapeHtml(dateLabel)+'</span></div>'
+ +'<article class="home-live-card home-live-tasks"><header><b>Задачи</b><span>'+taskDone+' из '+visibleTasks.length+' выполнено</span></header>'+rows(visibleTasks,t=>t.status==="done")+'</article>'
+ +'<article class="home-live-card home-live-shopping"><header><b>Покупки</b><span>'+shoppingDone+' из '+visibleShopping.length+' куплено</span></header>'+rows(visibleShopping,x=>x.done)+'</article>'
+ +'<article class="home-live-card home-live-notes"><header><b>Заметки</b><span>'+notes.length+' заметки</span></header>'+rows(visibleNotes,()=>false)+'</article></section>'
+ +'<a class="home-hotspot home-hotspot-home" href="#home" data-id="home" aria-label="Главная"></a><button class="home-hotspot home-hotspot-back" data-nav-action="back" aria-label="Назад"></button><button class="home-hotspot home-hotspot-forward" data-nav-action="forward" aria-label="Вперёд"></button><a class="home-hotspot home-hotspot-knowledge" href="#knowledge" data-id="knowledge" aria-label="База знаний"></a><a class="home-hotspot home-hotspot-settings" href="#settings" data-id="settings" aria-label="Настройки"></a></section>';
 }
 function card(m){return '<a class="module-card" href="#'+m[0]+'" data-id="'+m[0]+'"><span class="quick-icon">'+m[2]+'</span><b>'+m[1]+'</b><p>'+m[3]+'</p></a>'}
 function taskPage(){
