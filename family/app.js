@@ -235,7 +235,7 @@ function shoppingPage(){
  +field("Что купить",'<input name="title" maxlength="100" required placeholder="Например, молоко" value="'+(editing?escapeHtml(editing.title):"")+'">')
  +'<div class="shopping-form-grid">'+field("Количество",'<input name="quantity" type="number" min="0.01" step="any" inputmode="decimal" placeholder="Например, 2" value="'+(editing&&editing.quantity?escapeHtml(String(editing.quantity)):"")+'">')
  +field("Единица измерения",'<select name="unit">'+["шт.","кг","г","л","мл","уп.","пач.","бут.","пакет"].map(unit=>'<option value="'+unit+'"'+(editing&&editing.unit===unit?" selected":"")+'>'+unit+'</option>').join("")+'</select>')
- +field("Дата покупки (необязательно)",'<input name="date" type="date" value="'+(editing?escapeHtml(editing.date||""):"")+'">')
+ +field("Планируемая дата (необязательно)",'<input name="date" type="date" value="'+(editing?escapeHtml(editing.date||""):"")+'">')
  +field("Производитель (необязательно)",'<input name="manufacturer" maxlength="100" placeholder="Например, Простоквашино" value="'+(editing?escapeHtml(editing.manufacturer||""):"")+'">')
  +field("Магазин (необязательно)",'<input name="store" maxlength="100" placeholder="Например, Пятёрочка" value="'+(editing?escapeHtml(editing.store||""):"")+'">')+'</div>'
  +field("Краткое описание (необязательно)",'<textarea name="shortDescription" rows="2" maxlength="300" placeholder="Уточните сорт, размер, вкус или другие пожелания">'+(editing?escapeHtml(editing.shortDescription||""):"")+'</textarea>')
