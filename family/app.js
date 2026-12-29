@@ -182,25 +182,20 @@ function taskRows(list=tasks){
 }
 let homeTab="tasks";
 function home(){
- const date=new Date(),label=date.toLocaleDateString("ru-RU",{weekday:"long",day:"numeric",month:"long"});
- const visibleTodayTasks=tasks.filter(t=>(t.date===today||(!t.date&&t.status!=="done"))&&!t.dayBoardArchived);
- const visibleTodayShopping=shoppingItems.filter(x=>!x.dayBoardArchived);
- const visibleNotes=notes.slice(-3).reverse();
- const xpInLevel=Math.max(0,familyXp%50),progress=Math.min(100,Math.round(xpInLevel/50*100));
- const achievementNames=["Наш маленький мир","Дружная семья","Команда мечты","Семейная крепость","Легенда нашей семьи"];
- const achievementPins=achievementNames.map((name,i)=>'<a class="achievement-pin achievement-pin-'+(i+1)+(i===0?" is-current":"")+'" href="#'+(["home","tasks","chat","profile","knowledge"][i])+'" data-id="'+(["home","tasks","chat","profile","knowledge"][i])+'"><i></i><span>'+name+'</span></a>').join("");
- const quick=(title,icon,id,kind)=>'<a class="home-quick home-quick-'+kind+'" href="#'+id+'" data-id="'+id+'"><span>'+icon+'</span><b>'+title+'</b></a>';
- const todayCard=(title,items,href,kind,action)=>'<section class="home-today-card '+kind+'"><div class="home-today-head"><b>'+title+'</b><span>'+action+'</span></div>'+(items.length?items.map(item=>'<a href="#'+href+'" data-id="'+href+'" class="home-today-row"><i></i><span>'+escapeHtml(item)+'</span></a>').join(""):'<p class="home-today-empty">Пока ничего нет</p>')+'</section>';
- return '<section class="new-home">'
- +'<a class="home-game-banner" href="../?play=1" aria-label="Открыть семейную игру"><div class="home-game-copy"><b>Мамчкин &amp; Папчкин</b><span>Наш семейный помощник</span></div><div class="home-game-lions" aria-hidden="true"><span>🦁</span><span>🦁</span><span>🦁</span></div><span class="home-game-cta">Играть →</span></a>'
- +'<nav class="home-quick-grid" aria-label="Быстрые разделы">'+quick("Задачи","✓","tasks","tasks")+quick("Покупки","🛒","shopping","shopping")+quick("Заметки","▤","notes","notes")+quick("Дневник малыша","♟","diary","diary")+'</nav>'
- +'<section class="achievement-section"><div class="achievement-heading"><h2>Путь нашей семьи</h2><span>5 достижений</span></div><div class="achievement-map" aria-label="Пять семейных достижений">'+achievementPins+'</div><div class="achievement-caption"><b>Вместе мы можем больше!</b><div><span>'+xpInLevel+' из 50 баллов до следующего уровня</span><span>Этап '+(Math.floor(familyXp/50)+1)+' из 5</span></div><div class="achievement-progress"><i style="width:'+progress+'%"></i></div></div></section>'
- +'<section class="home-today"><div class="home-today-title"><h2>Сегодня</h2><span>'+escapeHtml(label)+'</span></div>'
- +todayCard("Задачи",visibleTodayTasks.slice(0,4).map(t=>t.title),"tasks","home-today-tasks",visibleTodayTasks.filter(t=>t.status==="done").length+" из "+visibleTodayTasks.length+" выполнено")
- +todayCard("Покупки",visibleTodayShopping.slice(0,4).map(x=>x.title),"shopping","home-today-shopping",visibleTodayShopping.filter(x=>x.done).length+" из "+visibleTodayShopping.length+" куплено")
- +todayCard("Заметки",visibleNotes.map(x=>x.title),"notes","home-today-notes",notes.length+" заметки")
- +'<form id="home-shopping-form" class="home-shopping-form"><input name="title" maxlength="100" placeholder="Добавить покупку…" aria-label="Название покупки" required><button type="submit" aria-label="Добавить покупку">＋</button></form></section>'
- +'</section>';
+ const pins=[{x:11,y:55.2},{x:49.5,y:50.8},{x:51.4,y:46.4},{x:36.8,y:38.5},{x:83.6,y:29.9}];
+ const levelIndex=Math.min(4,Math.floor(Math.max(0,familyXp)/50)),pin=pins[levelIndex];
+ return '<section class="new-home-image"><img class="home-screen-art" src="./assets/home-screen.png." alt="Главная страница Мамчкин и Папчкин">'
+ +'<a class="home-hotspot home-hotspot-game" href="../?play=1" aria-label="Открыть игру"></a>'
+ +'<a class="home-hotspot home-hotspot-tasks" href="#tasks" data-id="tasks" aria-label="Задачи"></a>'
+ +'<a class="home-hotspot home-hotspot-shopping" href="#shopping" data-id="shopping" aria-label="Покупки"></a>'
+ +'<a class="home-hotspot home-hotspot-notes" href="#notes" data-id="notes" aria-label="Заметки"></a>'
+ +'<a class="home-hotspot home-hotspot-diary" href="#diary" data-id="diary" aria-label="Дневник малыша"></a>'
+ +'<span class="home-level-glow" style="left:'+pin.x+'%;top:'+pin.y+'%"></span>'
+ +'<a class="home-hotspot home-hotspot-home" href="#home" data-id="home" aria-label="Главная"></a>'
+ +'<button class="home-hotspot home-hotspot-back" data-nav-action="back" aria-label="Назад"></button>'
+ +'<button class="home-hotspot home-hotspot-forward" data-nav-action="forward" aria-label="Вперёд"></button>'
+ +'<a class="home-hotspot home-hotspot-knowledge" href="#knowledge" data-id="knowledge" aria-label="База знаний"></a>'
+ +'<a class="home-hotspot home-hotspot-settings" href="#settings" data-id="settings" aria-label="Настройки"></a></section>';
 }
 function card(m){return '<a class="module-card" href="#'+m[0]+'" data-id="'+m[0]+'"><span class="quick-icon">'+m[2]+'</span><b>'+m[1]+'</b><p>'+m[3]+'</p></a>'}
 function taskPage(){
