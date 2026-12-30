@@ -23,6 +23,44 @@ for (const [label, actual, expected] of recurrenceDates) {
   if (actual !== expected) throw new Error('Recurring task date check failed: ' + label + ' (' + actual + ')');
 }
 
+const categorySource = app.match(/function shoppingCategoryFor\(title\)\{[\s\S]*?\n\}/)?.[0];
+if (!categorySource) throw new Error('Shopping category helper is missing');
+const shoppingCategoryFor = new Function(categorySource + '\nreturn shoppingCategoryFor;')();
+const categoryCases = [
+  ['Молоко', 'Молочные продукты'],
+  ['Подгузники', 'Детское'],
+  ['Яблоки', 'Овощи и фрукты'],
+  ['Хлеб', 'Хлеб и выпечка'],
+  ['Рис', 'Бакалея'],
+  ['Неизвестный товар', 'Другое']
+];
+for (const [title, expected] of categoryCases) {
+  const actual = shoppingCategoryFor(title);
+  if (actual !== expected) throw new Error('Shopping category check failed: ' + title + ' → ' + actual);
+}
+const normalizeSource = app.match(/function normalizeShoppingItem\(item,index=0\)\{[\s\S]*?\n\}/)?.[0];
+const loadSource = app.match(/function loadShoppingItems\(\)\{[\s\S]*?\n\}/)?.[0];
+if (!normalizeSource || !loadSource) throw new Error('Shopping migration helpers are missing');
+const normalizeShoppingItem = new Function('SHOPPING_CATEGORIES', 'shoppingCategoryFor', normalizeSource + '\nreturn normalizeShoppingItem;')(
+  ['Овощи и фрукты', 'Молочные продукты', 'Мясо и рыба', 'Хлеб и выпечка', 'Бакалея', 'Напитки', 'Детское', 'Бытовое', 'Другое'],
+  shoppingCategoryFor
+);
+const legacyData = JSON.stringify([{id:71,title:'Молоко',done:true},{id:72,title:'Банан',done:false}]);
+const storageData = {'mp-family-shopping-v1': legacyData};
+const mockStorage = {
+  getItem(key) { return Object.prototype.hasOwnProperty.call(storageData, key) ? storageData[key] : null; },
+  setItem(key, value) { storageData[key] = value; }
+};
+const loadShoppingItems = new Function('localStorage', 'SHOPPING_STORAGE_KEY', 'LEGACY_SHOPPING_STORAGE_KEY', 'normalizeShoppingItem', loadSource + '\nreturn loadShoppingItems;')(
+  mockStorage, 'mp-family-shopping-v2', 'mp-family-shopping-v1', normalizeShoppingItem
+);
+const migratedShopping = loadShoppingItems();
+if (migratedShopping.length !== 2 || migratedShopping[0].id !== 71 || !migratedShopping[0].done ||
+    migratedShopping[0].category !== 'Молочные продукты' || !migratedShopping[0].purchasedAt ||
+    !storageData['mp-family-shopping-v2'] || storageData['mp-family-shopping-v1'] !== legacyData) {
+  throw new Error('Shopping v1 → v2 migration check failed');
+}
+
 const required = [
   ['Квест дня', app],
   ['Книга взросления и открытия навыков', app],
@@ -64,7 +102,27 @@ const required = [
   ['subtasks:(t.subtasks||[])', app],
   ['handoff-form', app],
   ['./app.js', appHtml],
-  ['./styles.css', appHtml]
+  ['./styles.css', appHtml],
+
+  ['SHOPPING_STORAGE_KEY', app],
+  ['mp-family-shopping-v2', app],
+  ['mp-family-shopping-v1', app],
+  ['function shoppingCategoryFor', app],
+  ['function normalizeShoppingItem', app],
+  ['SHOPPING_CATEGORIES', app],
+  ['data-shop-filter="needed"', app],
+  ['data-shop-filter="bought"', app],
+  ['data-shop-filter="favorites"', app],
+  ['data-shop-favorite', app],
+  ['data-shop-category', app],
+  ['data-shop-repeat', app],
+  ['Недавно покупали', app],
+  ['name="quantity"', app],
+  ['function saveShoppingItems', app],
+  ['shopping-quick-form', styles],
+  ['shopping-category-heading', styles],
+  ['shopping-favorite', styles],
+  ['shopping-recent-row', styles],
 ];
 for (const [needle, source] of required) {
   if (!source.includes(needle)) throw new Error('Family Helper check failed: missing ' + needle);
@@ -79,4 +137,4 @@ if (app.includes('supabase.from("tasks")')) throw new Error('Local task prototyp
 if (game.includes('winter-music.js') || build.includes('winter-music.js') || sw.includes('winter-music.js')) {
   throw new Error('Seasonal winter music is still included');
 }
-console.log('Family Helper checks passed: syntax, navigation, task filters, recurrence, subtasks, progression and no winter music.');
+console.log('Family Helper checks passed: syntax, navigation, task filters, recurrence, subtasks, shopping v2 migration hooks, categories, favorites, recent purchases, quantity, progression and no winter music.');

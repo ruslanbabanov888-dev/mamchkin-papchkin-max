@@ -163,3 +163,199 @@ body:has(.landing) .page{max-width:none;padding:0;overflow:hidden}
 .subtask-form input{min-width:0;flex:1;height:36px;border:1px solid #dfe7ed;border-radius:8px;padding:0 10px;font:inherit;font-size:12px}
 .subtask-form .secondary{white-space:nowrap;padding:7px 10px;font-size:11px}
 @media(max-width:520px){.task-subtasks{margin-left:28px}.subtask-form input{font-size:11px}}
+
+/* Семейный список покупок */
+.shopping-quick-form{display:flex;gap:9px;margin:4px 0 16px}
+.shopping-quick-form input{flex:1;min-width:0;min-height:44px;border:1px solid var(--line);border-radius:11px;padding:10px 13px;background:#fff;color:var(--ink);font:inherit;font-size:13px}
+.shopping-quick-form input:focus{outline:none;border-color:#8eafc5;box-shadow:0 0 0 3px #eaf2f8}
+.shopping-quick-form .primary{min-width:104px}
+.shopping-tabs{display:flex;gap:8px;border-bottom:1px solid var(--line);margin:0 0 7px;padding-bottom:9px}
+.shopping-tabs button{border:1px solid transparent;background:transparent;border-radius:10px;padding:8px 11px;color:#718396;font:inherit;font-size:11px;cursor:pointer}
+.shopping-tabs button.active{background:#edf4f8;border-color:#dce8f0;color:#315b79;font-weight:700}
+.shopping-tabs button span{display:inline-grid;place-items:center;min-width:19px;height:19px;margin-left:4px;border-radius:20px;background:#fff;color:#607b91}
+.shopping-row{display:flex;align-items:center;gap:11px;min-height:52px;padding:7px 2px;border-bottom:1px solid #eff3f6}
+.shopping-row:last-child{border-bottom:0}
+.shopping-row .task-main{min-width:0}
+.shopping-row .task-main b{overflow-wrap:anywhere}
+.shopping-row.is-bought{opacity:.78}
+.shopping-delete{width:34px;height:34px;flex:0 0 34px;border:0;border-radius:9px;background:transparent;color:#9aa8b4;font-size:22px;cursor:pointer}
+.shopping-delete:hover{background:#f5f7f9;color:#9b6870}
+@media(max-width:420px){.shopping-quick-form{gap:7px}.shopping-quick-form .primary{min-width:88px;padding:9px 10px}.shopping-tabs button{padding:8px 9px}}
+
+
+/* Сбор припасов: категории, избранное, недавние покупки и количество */
+.shopping-quick-form{display:grid;grid-template-columns:minmax(0,1fr) 88px 66px auto;align-items:center}
+.shopping-quick-form input,.shopping-quick-form select{min-width:0;height:44px;border:1px solid var(--line);border-radius:10px;padding:0 10px;background:#fff;color:var(--ink);font:inherit;font-size:12px}
+.shopping-quick-form .primary{min-width:96px;white-space:nowrap}
+.shopping-tabs{overflow-x:auto;scrollbar-width:none}
+.shopping-tabs::-webkit-scrollbar{display:none}
+.shopping-tabs button{flex:0 0 auto;white-space:nowrap}
+.shopping-category{padding:5px 0 8px}
+.shopping-category-heading{display:flex;align-items:center;gap:8px;padding:10px 2px 6px;color:#526b80}
+.shopping-category-heading>span{font-size:17px}
+.shopping-category-heading b{font-size:12px}
+.shopping-category-heading small{margin-left:auto;color:#8b9ba8;font-size:10px}
+.shopping-item-main{display:flex;flex:1;min-width:0;align-items:center;gap:7px;flex-wrap:wrap}
+.shopping-item-main>b{min-width:0;overflow-wrap:anywhere;color:#344b60;font-size:13px}
+.shopping-item-main>small{color:#8193a2;font-size:10px}
+.shopping-category-select{max-width:145px;height:26px;border:1px solid #e8edf1;border-radius:7px;padding:2px 5px;background:#fff;color:#8493a0;font:inherit;font-size:9px}
+.shopping-favorite{width:34px;height:34px;flex:0 0 34px;border:0;border-radius:9px;background:transparent;color:#9aa8b4;font-size:23px;cursor:pointer}
+.shopping-favorite.is-favorite{color:#c28d45}
+.shopping-recent-row{display:flex;align-items:center;gap:10px;min-height:50px;padding:7px 0;border-top:1px solid #eff3f6}
+.shopping-recent-icon{width:32px;height:32px;flex:0 0 32px;display:grid;place-items:center;border-radius:9px;background:#f1f5f7;font-size:16px}
+.shopping-recent-row .shopping-item-main{display:grid;gap:3px}
+.shopping-recent-row .shopping-item-main b{font-size:12px}
+.shopping-repeat{flex:0 0 auto;min-height:34px;padding:7px 9px;font-size:10px}
+.shopping-row .task-check{margin-top:0}
+.shopping-row .shopping-delete{flex:0 0 34px}
+@media(max-width:520px){
+ .shopping-quick-form{grid-template-columns:minmax(0,1fr) 74px 58px;gap:6px}
+ .shopping-quick-form input,.shopping-quick-form select{height:42px;padding:0 7px;font-size:11px}
+ .shopping-quick-form .primary{grid-column:1/-1;width:100%;min-height:42px}
+ .shopping-category-select{max-width:132px}
+ .shopping-row{gap:7px}
+ .shopping-repeat{font-size:9px;padding:6px 7px}
+}
+
+/* Новый главный экран «Наш маленький мир» по утверждённому макету */
+body:has(.world-home){background:#edf8f4}
+body:has(.world-home) .sidebar,body:has(.world-home) .topbar{display:none}
+body:has(.world-home) .main{margin-left:0;background:transparent}
+body:has(.world-home) .page{max-width:760px;padding:0 16px 34px}
+body:has(.world-home) .bottom-nav{display:none}
+.world-home{max-width:700px;margin:0 auto;padding:18px 0 30px;color:#24545b}
+.world-topline{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;margin:0 0 17px}
+.world-family-pill{display:flex;align-items:center;gap:9px;padding:9px 14px;border-radius:28px;background:#fff;color:#24545b;text-decoration:none;box-shadow:0 4px 16px #2b756512}
+.family-dots{display:flex;align-items:center;padding-left:1px}
+.family-dots i{width:24px;height:24px;border-radius:50%;border:2px solid #fff;margin-left:-6px;background:#269f91}
+.family-dots i:first-child{margin-left:0;background:#269f91}.family-dots i:nth-child(2){background:#f2b83f}.family-dots i:nth-child(3){background:#ef8c78}
+.world-family-pill b,.world-brand b{font-size:14px;white-space:nowrap}
+.world-brand{display:flex;align-items:center;justify-content:center;gap:9px;min-width:0}
+.world-brand-mark{font-size:28px;color:#279b8e}
+.world-settings{width:43px;height:43px;border-radius:50%;display:grid;place-items:center;background:#f3ba3e;color:#fff;text-decoration:none;font-size:21px}
+.world-level{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:14px;margin:0 0 17px}
+.world-level-caption{display:flex;flex-direction:column;gap:3px;white-space:nowrap}
+.world-level-caption b{font-size:13px}.world-level-caption span{font-size:10px;color:#73958e}
+.world-level-track{height:10px;border-radius:20px;background:#d6eae4;overflow:hidden}
+.world-level-track span{display:block;height:100%;border-radius:20px;background:#279e91;transition:width .25s}
+.world-map{position:relative;min-height:640px;aspect-ratio: .88/1;border-radius:26px;overflow:hidden;background:#b8d9cb url('./assets/family-world-map.svg') center/cover no-repeat;box-shadow:0 12px 30px #24594a20}
+.world-map:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#ffffff0a 50%,#173d2b12);pointer-events:none}
+.world-map-title{position:absolute;left:16px;top:15px;z-index:1;padding:8px 12px;border-radius:20px;background:#ffffffdf;color:#32666a;font-size:11px;font-weight:750}
+.world-pin{position:absolute;z-index:2;display:flex;align-items:center;gap:8px;text-decoration:none;color:#285d62;font-size:13px;font-weight:750}
+.world-pin i{display:block;width:52px;height:52px;flex:0 0 52px;border-radius:50%;background:#4b91c6;border:3px solid #ffffff80;box-shadow:0 4px 12px #224d5030;transition:transform .15s}
+.world-pin span{display:block;padding:10px 14px;border-radius:18px;background:#fffffff2;box-shadow:0 4px 14px #214e4c20;line-height:1.2}
+.world-pin:active i{transform:scale(.92)}
+.pin-adventures{top:18%;right:7%}.pin-adventures i{background:#4b91c6}
+.pin-child{top:43%;right:12%}.pin-child i{background:#ed8e77}
+.pin-mail{top:53%;left:5%}.pin-mail i{background:#8c78d8}
+.pin-quest{top:73%;left:38%}.pin-quest i{background:#f2b63f}
+.pin-shopping{bottom:5%;left:6%}.pin-shopping i{background:#279e91}
+.world-today{margin:18px 0 14px;padding:18px;border-radius:25px;background:#fff;box-shadow:0 8px 24px #285b4a0d}
+.world-section-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.world-section-heading h2{margin:0;color:#285d62;font-size:19px;letter-spacing:-.3px}
+.world-section-heading small{display:block;margin-top:4px;color:#8aa49e;font-size:10px}
+.world-add{width:43px;height:43px;display:grid;place-items:center;border-radius:50%;background:#279e91;color:#fff;text-decoration:none;font-size:27px;line-height:1}
+.world-today-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.world-today-card{display:flex;flex-direction:column;gap:5px;min-height:112px;padding:13px 11px;border-radius:20px;text-decoration:none;color:#2e6466;overflow:hidden}
+.world-today-card b{font-size:13px;margin-bottom:2px}
+.world-today-card span{font-size:11px;line-height:1.3;color:#668b88;overflow-wrap:anywhere}
+.world-tasks{background:#dceef9}.world-shopping{background:#dcf3eb}.world-notes{background:#fae9dc}
+.world-today-card .world-empty{opacity:.7}
+.world-game{display:flex;align-items:center;gap:13px;padding:13px 15px;border-radius:24px;background:#fff;color:#285d62;text-decoration:none;box-shadow:0 8px 24px #285b4a0d}
+.world-lions{width:76px;height:70px;display:grid;place-items:center;border-radius:18px;background:#fff5e8;font-size:42px}
+.world-game-copy{display:flex;flex:1;min-width:0;flex-direction:column;gap:5px}
+.world-game-copy b{font-size:15px}.world-game-copy small{font-size:10px;color:#8aa49e}
+.world-play{display:inline-flex;align-items:center;justify-content:center;min-width:112px;min-height:48px;padding:0 18px;border-radius:28px;background:#279e91;color:#fff;font-size:15px;font-weight:750}
+.world-home-foot{text-align:center;color:#89a59d;font-size:10px;margin:15px 0 0}
+@media(max-width:520px){
+ body:has(.world-home) .page{padding:0 14px 25px}
+ .world-home{padding-top:13px}
+ .world-topline{gap:7px}.world-family-pill{padding:8px 10px;gap:6px}.family-dots i{width:21px;height:21px}
+ .world-family-pill b,.world-brand b{font-size:11px}.world-brand{gap:5px}.world-brand-mark{font-size:22px}
+ .world-settings{width:39px;height:39px}
+ .world-level{gap:10px}.world-level-caption b{font-size:12px}
+ .world-map{min-height:560px;border-radius:23px;aspect-ratio:.86/1}
+ .world-pin{gap:5px;font-size:11px}.world-pin i{width:43px;height:43px;flex-basis:43px}
+ .world-pin span{padding:8px 10px;border-radius:15px}
+ .world-today{padding:15px 13px;border-radius:22px}
+ .world-section-heading h2{font-size:16px}.world-today-grid{gap:8px}
+ .world-today-card{min-height:104px;padding:11px 9px;border-radius:17px}
+ .world-today-card b{font-size:11px}.world-today-card span{font-size:10px}
+ .world-game{gap:9px;padding:11px}.world-lions{width:58px;height:58px;font-size:34px}
+ .world-game-copy b{font-size:12px}.world-game-copy small{font-size:9px}
+ .world-play{min-width:88px;min-height:43px;font-size:13px;padding:0 12px}
+}
+
+/* Исправление ширины тестового главного экрана на мобильных WebView */
+html,body{width:100%;min-width:0;max-width:100%;margin:0}
+body:has(.world-home),body:has(.world-home) .app-shell,body:has(.world-home) .main{width:100%;max-width:100%;min-width:0}
+body:has(.world-home){overflow-x:hidden}
+body:has(.world-home) .page{width:100%;min-width:0;max-width:760px;margin-left:auto;margin-right:auto}
+body:has(.world-home) .world-home{width:100%;min-width:0}
+body:has(.world-home) .world-map{width:100%;max-width:100%}
+
+/* Ежедневные чек-листы на главном экране */
+.day-board{margin-top:14px;padding:17px;border-radius:22px;background:#fff;box-shadow:0 8px 24px #285b4a0d}
+.day-board-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.day-board-heading h3{margin:0;color:#285d62;font-size:17px}.day-board-heading p{margin:4px 0 0;color:#8aa49e;font-size:11px}
+.day-progress{padding:7px 11px;border-radius:18px;background:#e2f4ed;color:#278b71;font-size:11px;font-weight:750;white-space:nowrap}
+.day-list-section{padding:13px 0;border-top:1px solid #edf2ef}
+.day-list-title{display:flex;align-items:center;justify-content:space-between;margin-bottom:9px;color:#285d62}
+.day-list-title b{font-size:14px}.day-list-title span{font-size:11px;color:#8aa49e}
+.day-item{display:grid;grid-template-columns:30px 1fr auto;align-items:center;gap:9px;padding:10px 11px;margin:7px 0;border-radius:13px;font-size:13px;transition:background .15s}
+.day-item-open{background:#fff0ee;border:1px solid #f6d2cc;color:#a94e46}
+.day-item-done{background:#e8f6ed;border:1px solid #ccebd8;color:#347e5a}
+.day-item-check{width:26px;height:26px;border:2px solid #e58b7e;border-radius:8px;background:#fff;color:#fff;font-weight:800;display:grid;place-items:center;padding:0}
+.day-item-done .day-item-check{border-color:#55ae7d;background:#55ae7d;color:#fff}
+.day-item>span{min-width:0;overflow-wrap:anywhere;font-weight:650}
+.day-item small{font-size:10px;white-space:nowrap;opacity:.8}
+.day-empty{margin:8px 0;color:#91a7a0;font-size:12px}
+.day-add-link{display:inline-block;margin:5px 0 0 40px;color:#27998d;text-decoration:none;font-size:12px;font-weight:700}
+.day-board-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:12px;border-top:1px solid #edf2ef}
+.day-board-footer span{font-size:10px;line-height:1.4;color:#8aa49e}
+.day-board-footer button{border:0;border-radius:18px;padding:10px 13px;background:#279e91;color:white;font-size:11px;font-weight:700;white-space:nowrap}
+@media(max-width:520px){.day-board{padding:14px 12px}.day-item{grid-template-columns:29px 1fr;gap:8px}.day-item small{grid-column:2}.day-board-footer{align-items:flex-start;flex-direction:column}.day-board-footer button{align-self:flex-end}}
+
+/* Быстрое добавление конкретного товара прямо на главном экране */
+.home-shopping-form{display:flex;gap:8px;margin:10px 0 3px;padding:5px;border:1px solid #dcece6;border-radius:14px;background:#f8fcfa}
+.home-shopping-form input{flex:1;min-width:0;border:0;outline:0;background:transparent;padding:9px 8px;color:#294f52;font:inherit;font-size:13px}
+.home-shopping-form input::placeholder{color:#91aaa2}
+.home-shopping-form button{width:38px;height:38px;flex:0 0 38px;border:0;border-radius:11px;background:#299d90;color:#fff;font-size:23px;line-height:1}
+.home-shopping-hint{margin:2px 4px 8px;color:#8da69e;font-size:10px}
+.day-item{cursor:default}
+.day-item-check{cursor:pointer;transition:transform .12s,background .12s}
+.day-item-check:active{transform:scale(.92)}
+
+/* Обновлённый сказочный стиль карты и удобные ежедневные списки */
+.world-map{min-height:660px;aspect-ratio:.86/1;border:1px solid #ffffffa8;box-shadow:0 16px 34px #2c65502b,inset 0 0 0 5px #ffffff38}
+.world-map:before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;border:1px solid #ffffff85;border-radius:inherit;box-shadow:inset 0 0 50px #234d3824}
+.world-map-title{top:16px;left:16px;padding:9px 14px;background:#fffefaed;box-shadow:0 4px 14px #345e4a20;font-size:12px}
+.world-pin{gap:7px;filter:drop-shadow(0 3px 5px #254d3a25)}
+.world-pin i{width:58px;height:58px;flex-basis:58px;border:4px solid #fff9;box-shadow:0 5px 14px #254d4a38,inset 0 0 0 2px #ffffff55}
+.world-pin span{padding:11px 15px;border:1px solid #ffffffd9;background:#fffefaed;box-shadow:0 5px 15px #254d4a25;font-size:13px}
+.world-pin:active{transform:translateY(1px)}
+.day-board{padding:19px 17px;border:1px solid #e8f0eb}
+.day-board-heading h3{font-size:19px}.day-board-heading p{font-size:12px}
+.day-list-section{padding:16px 0}.day-list-title{margin-bottom:12px}
+.day-list-title b{font-size:16px}
+.day-list-title span{min-width:28px;height:26px;display:grid;place-items:center;border-radius:14px;background:#f0f5f2;color:#547a70;font-weight:700}
+.day-item{grid-template-columns:42px minmax(0,1fr) auto;gap:12px;min-height:58px;padding:11px 13px;margin:9px 0;border-radius:16px;font-size:14px}
+.day-item-check{width:38px;height:38px;border-radius:12px;font-size:18px;border-width:2px;cursor:pointer}
+.day-item>span{font-size:14px;line-height:1.35}.day-item small{font-size:11px;font-weight:650}
+.day-item-open{background:linear-gradient(110deg,#fff0ed,#fff8f5);border-color:#f3d2cb}
+.day-item-done{background:linear-gradient(110deg,#e7f6ec,#f3fbf5);border-color:#c8e8d2}
+.day-add-link{margin:8px 0 0 54px;font-size:13px;min-height:36px;display:inline-flex;align-items:center}
+.home-shopping-form{min-height:52px;margin-top:12px;border-radius:16px}
+.home-shopping-form input{font-size:14px;padding:12px 10px}
+.home-shopping-form button{width:42px;height:42px;flex-basis:42px;border-radius:13px}
+.day-board-footer button{min-height:44px;padding:0 16px;font-size:12px}
+@media(max-width:520px){
+ .world-map{min-height:590px;aspect-ratio:.86/1}
+ .world-pin i{width:48px;height:48px;flex-basis:48px}
+ .world-pin span{padding:9px 11px;font-size:11px}
+ .day-board{padding:16px 13px}
+ .day-item{grid-template-columns:42px minmax(0,1fr);gap:10px;min-height:62px;padding:10px}
+ .day-item small{grid-column:2;font-size:10px}
+ .day-item>span{font-size:14px}.day-item-check{width:40px;height:40px}
+ .day-add-link{margin-left:50px}
+}
