@@ -253,9 +253,9 @@ function childrenPage(){
  }
  function diaryPage(){
  const active=activeChildSession(),dayKey=childDiary.currentDayKey||today,foods=childDiary.foods.slice().sort((a,b)=>a.name.localeCompare(b.name,"ru"));
+ const sessionDayKey=x=>x.type==="sleep"&&x.kind==="night"&&x.endAt?(dateKey(x.endAt)||x.dayKey||dateKey(x.startAt)):(x.dayKey||dateKey(x.startAt));
  const daySessions=childDiary.sessions.filter(x=>sessionDayKey(x)===dayKey).sort((a,b)=>new Date(b.startAt)-new Date(a.startAt));
  const dayNotes=childDiary.notes.filter(x=>x.dayKey===dayKey).sort((a,b)=>new Date(b.createdAt)-new Date(a.createdAt));
- const sessionDayKey=x=>x.type==="sleep"&&x.kind==="night"&&x.endAt?(dateKey(x.endAt)||x.dayKey||dateKey(x.startAt)):(x.dayKey||dateKey(x.startAt));
  const archiveSessions=childDiary.sessions.filter(x=>sessionDayKey(x)===childArchiveDate).sort((a,b)=>new Date(a.startAt)-new Date(b.startAt));
  const archiveNotes=childDiary.notes.filter(x=>x.dayKey===childArchiveDate).sort((a,b)=>new Date(a.createdAt)-new Date(b.createdAt));
  const archiveFoods=childDiary.foods.filter(food=>(food.history||[]).some(h=>(h.dayKey||h.date)===childArchiveDate)).sort((a,b)=>a.name.localeCompare(b.name,"ru"));
