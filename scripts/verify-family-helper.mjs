@@ -23,6 +23,24 @@ for (const [label, actual, expected] of recurrenceDates) {
   if (actual !== expected) throw new Error('Recurring task date check failed: ' + label + ' (' + actual + ')');
 }
 
+const taskFilterSource = app.match(/function taskMatchesFilter\(t\)\{[^\n]+\}/)?.[0];
+if (!taskFilterSource) throw new Error('Task filter helper is missing');
+const matchesTaskFilter = new Function('taskFilter', 'today', 'taskArchiveDate', taskFilterSource + '\nreturn taskMatchesFilter;');
+const taskFilterCases = [
+  ['today includes same-day task', 'today', { date: '2026-12-31', status: 'open' }, true],
+  ['today includes overdue open task', 'today', { date: '2026-12-30', status: 'open' }, true],
+  ['today excludes completed overdue task', 'today', { date: '2026-12-30', status: 'done' }, false],
+  ['upcoming includes future open task', 'upcoming', { date: '2027-01-01', status: 'open' }, true],
+  ['upcoming excludes completed task', 'upcoming', { date: '2027-01-01', status: 'done' }, false],
+  ['inbox includes undated open task', 'inbox', { date: '', status: 'open' }, true],
+  ['inbox excludes dated task', 'inbox', { date: '2026-12-31', status: 'open' }, false],
+  ['done includes completed task', 'done', { date: '2026-12-30', status: 'done' }, true]
+];
+for (const [label, filter, task, expected] of taskFilterCases) {
+  const actual = matchesTaskFilter(filter, '2026-12-31', '2026-12-31')(task);
+  if (actual !== expected) throw new Error('Task filter check failed: ' + label + ' (' + actual + ')');
+}
+
 const categorySource = app.match(/function shoppingCategoryFor\(title\)\{[\s\S]*?\n\}/)?.[0];
 if (!categorySource) throw new Error('Shopping category helper is missing');
 const shoppingCategoryFor = new Function(categorySource + '\nreturn shoppingCategoryFor;')();
@@ -72,7 +90,7 @@ const required = [
   ['family-world-card', app],
   ['../?play=1', app],
   ['./family/', game],
-  ['Наш маленький мир', html],
+  ['НАШ МАЛЕНЬКИЙ МИР', app],
   ['Что нужно сделать?', app],
   ['Входящие', app],
   ['Предстоящие', app],
@@ -81,7 +99,7 @@ const required = [
   ['data-task-filter="today"', app],
   ['data-task-filter="upcoming"', app],
   ['data-task-filter="done"', app],
-  ['t.date<=today', app],
+  ['function taskMatchesFilter', app],
   ['"Просрочено · "', app],
   ['name="recurrence"', app],
   ['function nextTaskDate', app],
