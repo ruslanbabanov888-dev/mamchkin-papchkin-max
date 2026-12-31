@@ -23,9 +23,9 @@ for (const [label, actual, expected] of recurrenceDates) {
   if (actual !== expected) throw new Error('Recurring task date check failed: ' + label + ' (' + actual + ')');
 }
 
-const taskFilterSource = app.match(/function taskMatchesFilter\\(t\\)\\{[^\\n]+\\}/)?.[0];
+const taskFilterSource = app.match(/function taskMatchesFilter\(t\)\{[^\n]+\}/)?.[0];
 if (!taskFilterSource) throw new Error('Task filter helper is missing');
-const matchesTaskFilter = new Function('taskFilter', 'today', 'taskArchiveDate', taskFilterSource + '\\nreturn taskMatchesFilter;');
+const matchesTaskFilter = new Function('taskFilter', 'today', 'taskArchiveDate', taskFilterSource + '\nreturn taskMatchesFilter;');
 const taskFilterCases = [
   ['today includes same-day task', 'today', { date: '2026-12-31', status: 'open' }, true],
   ['today includes overdue open task', 'today', { date: '2026-12-30', status: 'open' }, true],
