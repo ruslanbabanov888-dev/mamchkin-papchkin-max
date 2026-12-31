@@ -344,7 +344,7 @@ document.addEventListener("click",e=>{
  const action=e.target.closest("[data-child-action]");
  if(action){if(action.dataset.childAction==="wake"){wakeChild();return}if(action.dataset.childAction==="sleep-toggle"){const kind=document.getElementById("child-next-sleep-kind");startChildSleep(kind?kind.value:"nap");return}}
  const view=e.target.closest("[data-child-view]");if(view){childDiaryView=view.dataset.childView;openModule("diary");return}
- const foodToggle=e.target.closest("[data-food-toggle]");if(foodToggle){const id=Number(foodToggle.dataset.foodToggle);expandedFoodId=expandedFoodId===id?null:id;repeatFoodId=null;openModule("diary");return}
+ const foodToggle=e.target.closest("[data-food-toggle]");if(foodToggle){const id=Number(foodToggle.dataset.foodToggle);expandedFoodId=expandedFoodId===id?null:id;repeatFoodId=null;openModule("diary",true);return}
  const foodRepeat=e.target.closest("[data-food-repeat]");if(foodRepeat){const id=Number(foodRepeat.dataset.foodRepeat),food=childDiary.foods.find(x=>x.id===id);if(food&&food.status==="allergy"&&!confirm("Для продукта отмечена аллергическая реакция. Повторную пробу можно только зафиксировать, если она уже была проведена после согласования с врачом. Продолжить запись?"))return;expandedFoodId=id;repeatFoodId=id;openModule("diary");return}
  if(e.target.closest("[data-food-repeat-cancel]")){repeatFoodId=null;openModule("diary");return}
  const foodDelete=e.target.closest("[data-food-delete]");if(foodDelete){const id=Number(foodDelete.dataset.foodDelete),food=childDiary.foods.find(x=>x.id===id);if(food&&confirm("Удалить продукт «"+food.name+"» вместе с историей проб?")){childDiary.foods=childDiary.foods.filter(x=>x.id!==id);saveChildDiary();expandedFoodId=null;openModule("diary")}return}
