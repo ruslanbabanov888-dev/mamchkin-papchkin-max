@@ -890,3 +890,12 @@ body:has(.new-home-image) .home-live-today{
 .text-button{border:0;background:transparent;color:#8b4c49;font:inherit;font-size:12px;font-weight:700;cursor:pointer}
 .muted{color:#8793a3;font-size:11px}
 @media(max-width:520px){.child-sleep-summary b{font-size:17px}.child-sleep-row{align-items:flex-start}.child-sleep-row strong{font-size:12px}.child-profile-panel .form-row,.child-inline-form .form-row{grid-template-columns:1fr}}
+
+.child-timeline-note,.child-timeline-food{padding:10px 12px;margin:8px 0;border:1px solid #dce5ed;border-radius:11px;background:#f8fafc;color:#30465b}
+.child-timeline-note b,.child-timeline-food>b{font-size:12px;color:#456782}
+.child-timeline-note p,.child-timeline-food p{margin:5px 0;font-size:13px;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere}
+.child-timeline-note small{font-size:10px;color:#8793a3}
+.child-timeline-food .food-status{margin-left:8px}
+.child-day-timeline{display:grid;gap:4px;margin-top:12px}
+.child-day-notes{margin-top:10px}
+.child-notes-panel .child-inline-form textarea{min-height:62px}
