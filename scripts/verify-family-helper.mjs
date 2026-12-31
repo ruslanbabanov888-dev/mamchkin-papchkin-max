@@ -72,7 +72,7 @@ const required = [
   ['family-world-card', app],
   ['../?play=1', app],
   ['./family/', game],
-  ['Наш маленький мир', html],
+  ['НАШ МАЛЕНЬКИЙ МИР', app],
   ['Что нужно сделать?', app],
   ['Входящие', app],
   ['Предстоящие', app],
