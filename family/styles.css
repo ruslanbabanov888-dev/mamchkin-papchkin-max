@@ -899,3 +899,42 @@ body:has(.new-home-image) .home-live-today{
 .child-day-timeline{display:grid;gap:4px;margin-top:12px}
 .child-day-notes{margin-top:10px}
 .child-notes-panel .child-inline-form textarea{min-height:62px}
+
+
+/* Family book — compact local-first member profiles */
+.family-book-panel,.family-detail-panel{display:flex;flex-direction:column;gap:14px}
+.family-person-card{width:100%;display:flex;align-items:center;gap:13px;text-align:left;padding:13px;border:1px solid #e6ebf1;border-radius:16px;background:#fff;color:inherit;cursor:pointer}
+.family-person-avatar{width:46px;height:46px;flex:0 0 46px;border-radius:50%;display:grid;place-items:center;background:#e8eef6;color:#526b8b;font-size:20px;font-weight:700}
+.family-person-info{display:flex;flex:1;min-width:0;flex-direction:column;gap:3px}
+.family-person-info b{font-size:15px}.family-person-info small,.family-detail-top small{color:#8793a3;font-size:12px}
+.family-person-arrow{font-size:25px;color:#91a9c9}
+.family-book-empty{text-align:center;padding:24px 12px;color:#8793a3}
+.family-book-empty-icon{font-size:34px;color:#91a9c9;margin-bottom:8px}
+.family-book-empty b{display:block;color:#26364b}
+.family-book-empty p{font-size:13px;line-height:1.5;margin:6px auto 0;max-width:260px}
+.family-add-button{width:100%;margin-top:4px}
+.family-member-form{display:flex;flex-direction:column;gap:14px}
+.family-member-form label{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#526176}
+.family-member-form input,.family-member-form select,.family-member-form textarea,.family-custom-form input{width:100%;box-sizing:border-box;border:1px solid #dfe5ec;border-radius:11px;padding:11px 12px;background:#fff;color:#26364b;font:inherit;font-weight:400;min-width:0}
+.family-member-form textarea{resize:vertical}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.family-form-section{border-top:1px solid #edf0f4;padding-top:13px;display:flex;flex-direction:column;gap:10px}
+.family-form-section h3,.family-detail-section h3,.family-custom-editor h3{margin:0;color:#26364b;font-size:15px}
+.family-form-actions,.family-detail-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:4px}
+.family-form-actions button,.family-detail-actions button{flex:1}
+.family-detail-top{display:flex;align-items:center;gap:12px;padding-bottom:12px;border-bottom:1px solid #edf0f4}
+.family-detail-top>div{display:flex;flex-direction:column;gap:4px}
+.family-parameter-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.family-parameter{background:#f4f6f9;border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:5px}
+.family-parameter small{color:#8793a3;font-size:12px}.family-parameter b{color:#26364b;font-size:16px}
+.family-detail-section{border-top:1px solid #edf0f4;padding-top:13px;display:flex;flex-direction:column;gap:9px}
+.family-detail-section p{white-space:pre-wrap;margin:0;color:#526176;font-size:14px;line-height:1.5}
+.family-custom-row{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid #f0f2f5;font-size:13px}
+.family-custom-row span{text-align:right;color:#526176}
+.family-muted{margin:0;color:#8793a3;font-size:13px}
+.family-custom-editor{border-top:1px solid #edf0f4;padding-top:13px;display:flex;flex-direction:column;gap:9px}
+.family-custom-form{display:grid;grid-template-columns:1fr 1fr auto;gap:7px}
+.family-custom-form button{white-space:nowrap;padding-left:12px;padding-right:12px}
+.text-button{border:0;background:transparent;color:#6685ad;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.danger-button{border:1px solid #e8caca;background:#fff7f7;color:#a45b5b;border-radius:11px;padding:11px 13px;font:inherit}
+@media(max-width:420px){.family-custom-form{grid-template-columns:1fr}.form-grid{gap:8px}}
