@@ -1,0 +1,63 @@
+name: Legacy Telegram Web App publication (disabled by default)
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: legacy-telegram-pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    # The MAX edition must not publish the copied Telegram shell as its Mini App.
+    if: vars.ENABLE_LEGACY_TELEGRAM_PAGES_DEPLOY == 'true'
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install build dependencies
+        run: npm install
+
+      - name: Build browser-compatible file saver
+        run: npm run build:printer
+
+      - name: Prepare legacy Telegram web app
+        run: |
+          npm run prepare:web
+          mkdir -p _site
+          cp -R www/. _site/
+          touch _site/.nojekyll
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+        with:
+          enablement: true
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          name: legacy-telegram-pages-${{ github.run_id }}-${{ github.run_attempt }}
+          path: _site
+
+      - name: Deploy legacy Telegram Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
+        with:
+          artifact_name: legacy-telegram-pages-${{ github.run_id }}-${{ github.run_attempt }}
