@@ -938,3 +938,14 @@ body:has(.new-home-image) .home-live-today{
 .text-button{border:0;background:transparent;color:#6685ad;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
 .danger-button{border:1px solid #e8caca;background:#fff7f7;color:#a45b5b;border-radius:11px;padding:11px 13px;font:inherit}
 @media(max-width:420px){.family-custom-form{grid-template-columns:1fr}.form-grid{gap:8px}}
+
+
+/* Единая система статусов: выполнено — зелёный, просрочено — красный.
+   Заметки не являются задачами со статусом: сохраняем для них спокойный синий фон. */
+.task-card.task-completed{background:#e2f3e8;border:1px solid #a9d8b8;border-radius:12px;padding:8px 10px;margin:7px 0}
+.task-card.task-completed .task-modern .task-main>b{color:#527d62}
+.task-card.task-overdue{background:#ffe5e3;border:1px solid #efaaa5;border-radius:12px;padding:8px 10px;margin:7px 0}
+.task-card.task-overdue .task-modern .task-main>small{color:#b65c56}
+.note-list-row{background:#edf4f8;border-color:#cbdde9}
+.home-live-notes .home-note-row{background:#edf4f8;border-color:#cbdde9}
+.home-live-notes .home-note-row>i{background:#91a9c9}
