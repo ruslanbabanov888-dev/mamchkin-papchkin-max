@@ -121,7 +121,7 @@ function normalizeShoppingItem(item,index=0){
  carriedOver:!!(item&&item.carriedOver),dayBoardArchived:!!(item&&item.dayBoardArchived),favorite:!!(item&&item.favorite),
  createdAt:item&&item.createdAt||new Date().toISOString(),purchasedAt:done?(item&&item.purchasedAt||new Date().toISOString()):null};
 }
-function shoppingArchiveDateOf(item){return item.originalDate||item.date||""}
+function shoppingArchiveDateOf(item){return item.done&&item.purchasedAt?dateKey(item.purchasedAt):item.originalDate||item.date||""}
 function shoppingMatchesFilter(item){if(shoppingFilter==="bought")return item.done;if(shoppingFilter==="favorites")return item.favorite;if(shoppingFilter==="archive")return shoppingArchiveDateOf(item)===shoppingArchiveDate;return !item.done;}
 function loadShoppingItems(){
  try{
@@ -212,7 +212,7 @@ function home(){
  const levelIndex=Math.min(4,Math.floor(Math.max(0,familyXp)/50)),pin=pins[levelIndex];
  const date=new Date(),dateLabel=date.toLocaleDateString("ru-RU",{weekday:"long",day:"numeric",month:"long"});
  const visibleTasks=tasks.filter(t=>((t.date===today)||(!t.date&&t.status!=="done")||(t.status!=="done"&&t.date&&t.date<today))&&!t.dayBoardArchived);
- const visibleShopping=shoppingItems.filter(x=>!x.dayBoardArchived&&(x.date===today||(!x.date&&(!x.done||x.purchasedAt&&x.purchasedAt.slice(0,10)===today))||(!x.done&&x.date&&x.date<today)||(x.done&&x.purchasedAt&&x.purchasedAt.slice(0,10)===today))),visibleNotes=notes.slice().reverse();
+ const visibleShopping=shoppingItems.filter(x=>!x.dayBoardArchived&&(x.done?!!x.purchasedAt&&dateKey(x.purchasedAt)===today:(!x.date||x.date===today||x.date<today))),visibleNotes=notes.slice().reverse();
  const taskDone=visibleTasks.filter(t=>t.status==="done").length,shoppingDone=visibleShopping.filter(x=>x.done).length;
  const rows=(items,done)=>items.length?(items===visibleNotes?items:items.slice(0,5)).map(x=>{
   if(x&&x.id!=null&&items===visibleTasks){
