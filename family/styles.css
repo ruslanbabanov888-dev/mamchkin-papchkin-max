@@ -949,3 +949,12 @@ body:has(.new-home-image) .home-live-today{
 .note-list-row{background:#edf4f8;border-color:#cbdde9}
 .home-live-notes .home-note-row{background:#edf4f8;border-color:#cbdde9}
 .home-live-notes .home-note-row>i{background:#91a9c9}
+
+
+/* Редактирование завершённых интервалов сна в дневнике ребёнка. */
+.child-sleep-row{position:relative;flex-wrap:wrap}
+.child-sleep-edit{margin-left:auto;white-space:nowrap}
+.child-sleep-edit-form{flex:1 1 100%;width:100%;margin-top:10px;padding-top:10px;border-top:1px solid #e8edf3}
+.child-sleep-edit-form .form-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.child-sleep-edit-form button{margin-right:6px}
+@media(max-width:420px){.child-sleep-edit-form .form-row{grid-template-columns:1fr}}
